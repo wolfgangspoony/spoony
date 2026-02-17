@@ -134,10 +134,10 @@ export default function HomeV3() {
                   {work.type}
                 </p>
                 
-                <button className="w-full py-3 mt-4 border border-white/20 hover:bg-[#00ff00] hover:text-black hover:border-[#00ff00] transition-colors font-tech text-sm uppercase flex justify-between px-4 items-center group-hover:tracking-widest duration-300">
+                <div className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#00ff00] group-hover:text-black group-hover:border-[#00ff00] transition-colors font-tech text-sm uppercase flex justify-between px-4 items-center group-hover:tracking-widest duration-300 cursor-pointer">
                   <span>{work.price}</span>
-                  <span className="opacity-0 group-hover:opacity-100">-></span>
-                </button>
+                  <span className="opacity-0 group-hover:opacity-100">-{'>'}</span>
+                </div>
               </div>
 
             </motion.div>
