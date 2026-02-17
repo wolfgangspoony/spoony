@@ -29,7 +29,12 @@ export default function HomeV2() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden">
+    <motion.div 
+      className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
       
       {/* 1. SCROLLING MARQUEE HEADER */}
       <div className="fixed top-0 left-0 w-full bg-[#00ff00] text-black z-50 overflow-hidden border-b-2 border-black py-1">
@@ -159,6 +164,6 @@ export default function HomeV2() {
         className="fixed w-4 h-4 bg-[#00ff00] rounded-none pointer-events-none z-50 mix-blend-difference"
         animate={{ x: mousePosition.x - 8, y: mousePosition.y - 8 }}
       />
-    </div>
+    </motion.div>
   );
 }
