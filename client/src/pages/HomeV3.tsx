@@ -252,79 +252,87 @@ export default function HomeV3() {
           </div>
         </section>
 
-        {/* 4. ARTIFACTS SECTION - REDESIGNED (EDITORIAL BRUTALISM) */}
-        {/* 
-           Inspired by Balenciaga / Rick Owens / Off-White
-           - List-based "Archive" layout instead of generic grid
-           - Massive oversized typography
-           - Hover reveals imagery (Studio Dumbar style)
-           - Minimalist data columns
-        */}
+          {/* 4. ARTIFACTS SECTION - REFINED (High-Fashion / Editorial Brutalism) */}
         <section id="works" className="relative bg-[#0d0d0d] border-b border-white/20 min-h-screen flex flex-col">
           
-          {/* Header Strip - Utilitarian */}
-          <div className="w-full border-b border-white/20 py-2 px-4 md:px-8 flex justify-between items-center sticky top-0 z-30 bg-[#0d0d0d]">
-              <div className="flex gap-8 font-mono text-[10px] md:text-xs tracking-widest text-[#666]">
-                  <span>INDEX_01</span>
-                  <span>ARCHIVE_MODE</span>
-              </div>
-              <span className="font-mono text-[10px] md:text-xs text-[#00ff00] animate-pulse">● LIVE</span>
+          {/* Header Strip - Minimal */}
+          <div className="w-full border-b border-white/20 py-4 px-4 md:px-8 flex justify-between items-end sticky top-0 z-30 bg-[#0d0d0d]">
+              <h2 className="font-goth text-4xl md:text-6xl leading-none">ARTIFACTS</h2>
           </div>
 
-          {/* THE LIST - "Fashion Campaign" Style */}
+          {/* THE LIST - Stark, Editorial, Raw */}
           <div className="flex-1 flex flex-col relative z-20">
-             {artifacts.map((item, index) => (
-                <div 
-                  key={item.id} 
-                  className="group relative border-b border-white/20 hover:bg-white hover:text-black transition-colors duration-0 cursor-pointer overflow-hidden"
-                  onMouseEnter={() => setHoveredArtifact(item.id)}
-                  onMouseLeave={() => setHoveredArtifact(null)}
-                >
-                  <Link href={item.link}>
-                    <a className="block w-full h-full py-12 px-4 md:px-8 relative z-20">
-                      <div className="flex items-baseline justify-between">
-                         {/* LEFT: ID + TITLE */}
-                         <div className="flex items-baseline gap-4 md:gap-12 w-full">
-                            <span className="font-mono text-xs md:text-sm text-neutral-500 group-hover:text-black transition-colors shrink-0">
-                              [{item.id}]
-                            </span>
-                            
-                            {/* MASSIVE TYPOGRAPHY */}
-                            <h2 className="font-goth text-[12vw] md:text-[8vw] leading-[0.8] tracking-tighter transition-transform duration-300 group-hover:translate-x-4">
-                              {item.title}
-                            </h2>
-                         </div>
+             {/* 1. VISUALS */}
+             <div 
+               className="group relative border-b border-white/20 hover:bg-white hover:text-black transition-colors duration-0 cursor-pointer overflow-hidden"
+               onMouseEnter={() => setHoveredArtifact('visuals')}
+               onMouseLeave={() => setHoveredArtifact(null)}
+             >
+               <Link href="/art">
+                 <a className="block w-full h-full py-16 px-4 md:px-8 relative z-20">
+                   <div className="flex items-baseline justify-between">
+                      <h2 className="font-goth text-[15vw] leading-[0.8] tracking-tighter uppercase">
+                        VISUALS
+                      </h2>
+                      <span className="hidden md:block font-mono text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                        Gallery
+                      </span>
+                   </div>
+                 </a>
+               </Link>
+               {/* Hover Image */}
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[50vh] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 mix-blend-difference filter grayscale group-hover:grayscale-0">
+                  <img src={bugGlitch} className="w-full h-full object-cover" />
+               </div>
+             </div>
 
-                         {/* RIGHT: META DATA (Hidden on mobile, visible on desktop) */}
-                         <div className="hidden md:flex flex-col text-right font-mono text-xs gap-1 shrink-0">
-                            <span className="uppercase">{item.subtitle}</span>
-                            <span className="text-neutral-500 group-hover:text-black">{item.meta}</span>
-                         </div>
-                      </div>
-                    </a>
-                  </Link>
-                  
-                  {/* HOVER IMAGE REVEAL (Appears fixed or absolute) */}
-                  {/* 
-                     For that "Studio Dumbar" feel, we can put the image 
-                     fixed in the background or floating, but to keep it 
-                     contained to the list item for mobile stability, 
-                     we'll use absolute positioning within the row but massive.
-                  */}
-                  {item.img && (
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[30vw] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 mix-blend-difference filter grayscale group-hover:grayscale-0">
-                       <img src={item.img} className="w-full h-full object-cover" />
-                    </div>
-                  )}
+             {/* 2. SONICS */}
+             <div 
+               className="group relative border-b border-white/20 hover:bg-white hover:text-black transition-colors duration-0 cursor-pointer overflow-hidden"
+               onMouseEnter={() => setHoveredArtifact('sonics')}
+               onMouseLeave={() => setHoveredArtifact(null)}
+             >
+               <Link href="/music">
+                 <a className="block w-full h-full py-16 px-4 md:px-8 relative z-20">
+                   <div className="flex items-baseline justify-between">
+                      <h2 className="font-goth text-[15vw] leading-[0.8] tracking-tighter uppercase">
+                        SONICS
+                      </h2>
+                      <span className="hidden md:block font-mono text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                        Audio
+                      </span>
+                   </div>
+                 </a>
+               </Link>
+               {/* Hover Image */}
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[50vh] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 mix-blend-difference filter grayscale group-hover:grayscale-0">
+                  <img src={chromeLiquid} className="w-full h-full object-cover" />
+               </div>
+             </div>
+
+             {/* 3. VOID (Simple, no "Locked" text, just distinct visual treatment) */}
+             <div className="group relative border-b border-white/20 opacity-50 cursor-not-allowed">
+                <div className="block w-full h-full py-16 px-4 md:px-8 relative z-20">
+                   <div className="flex items-baseline justify-between">
+                      <h2 className="font-goth text-[15vw] leading-[0.8] tracking-tighter uppercase text-neutral-600">
+                        VOID
+                      </h2>
+                   </div>
                 </div>
-             ))}
-          </div>
+             </div>
 
-          {/* FILLER SPACE / BOTTOM BORDER */}
-          <div className="flex-1 min-h-[10vh] border-b border-white/20 bg-neutral-900/50 flex items-center justify-center">
-             <span className="font-mono text-xs text-neutral-600 uppercase tracking-widest">End of Archive</span>
-          </div>
+             {/* 4. RESEARCH */}
+             <div className="group relative border-b border-white/20 opacity-50 cursor-not-allowed">
+                <div className="block w-full h-full py-16 px-4 md:px-8 relative z-20">
+                   <div className="flex items-baseline justify-between">
+                      <h2 className="font-goth text-[15vw] leading-[0.8] tracking-tighter uppercase text-neutral-600">
+                        RESEARCH
+                      </h2>
+                   </div>
+                </div>
+             </div>
 
+          </div>
         </section>
 
 
