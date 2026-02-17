@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import chromeLiquid from "@/assets/images/ethereal-chrome.png";
 import bugGlitch from "@/assets/images/bug-glitch.png";
 
-export default function HomeV3() {
+export default function HomeV2() {
   const { scrollYProgress } = useScroll();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   
@@ -30,17 +30,12 @@ export default function HomeV3() {
 
   return (
     <motion.div 
-      className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden relative"
+      className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
     >
       
-      {/* GLOBAL TEXTURE: Subtle Dust/Grain to create "Worn" feel without changing layout */}
-      <div className="fixed inset-0 pointer-events-none z-50 mix-blend-overlay opacity-20" 
-           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
-      />
-
       {/* 1. SCROLLING MARQUEE HEADER */}
       <div className="fixed top-0 left-0 w-full bg-[#00ff00] text-black z-50 overflow-hidden border-b-2 border-black py-1">
         <motion.div style={{ x: marqueeX }} className="whitespace-nowrap flex gap-8 font-bold tracking-widest text-sm md:text-base">
@@ -69,12 +64,10 @@ export default function HomeV3() {
       {/* 3. HERO MANIFESTO (The "Insane" Wall of Text) */}
       <section className="pt-40 pb-20 px-4 md:px-8 border-b border-white/20 min-h-screen flex flex-col justify-end relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] opacity-30 pointer-events-none z-0">
-           {/* Replaced Chrome Liquid with something grittier if desired, or kept as "Ghost" */}
-           <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow mix-blend-color-dodge" />
+           <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow" />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto w-full">
-           {/* UPDATED COPY: Removed "High Fashion", focused on "Special Slice / Weird Corner" */}
            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-justify uppercase tracking-tighter opacity-90 mix-blend-exclusion">
              I WANT TO MAKE MY WEBSITE INTO MY <span className="text-[#00ff00]">SPECIAL SLICE</span> OF THE INTERNET, A WEIRD CORNER FOR JUST ANYTHING WEIRD AND CRAZY THAT I DO. A WAY TO SEE ALL THE PROJECTS IM WORKING ON IF YOU ARE A FAN.
            </h1>
@@ -99,8 +92,7 @@ export default function HomeV3() {
               {/* Image Container */}
               <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
                 <img src={bugGlitch} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
-                {/* Subtle glitch overlay on hover */}
-                <div className="absolute inset-0 bg-[#00ff00]/10 opacity-0 group-hover:opacity-100 transition-opacity mix-blend-overlay" />
+                <div className="absolute inset-0 bg-[#00ff00]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
 
               {/* Info */}
