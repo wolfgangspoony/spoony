@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Splash from "@/pages/Splash";
+import Art from "@/pages/Art";
+import Music from "@/pages/Music";
 import HomeV2 from "@/pages/HomeV2";
 import HomeV3 from "@/pages/HomeV3";
 import HomeV4 from "@/pages/HomeV4";
@@ -18,6 +20,8 @@ function Router() {
     <Switch>
       <Route path="/" component={Splash} />
       <Route path="/enter" component={HomeV3} />
+      <Route path="/art" component={Art} />
+      <Route path="/music" component={Music} />
       <Route path="/v1" component={Home} />
       <Route path="/v2" component={HomeV2} />
       <Route path="/v3" component={HomeV3} />

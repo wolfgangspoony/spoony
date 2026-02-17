@@ -55,9 +55,9 @@ export default function HomeV3() {
           </Link>
         </div>
         <div className="flex flex-col text-right font-tech text-xs gap-1 pointer-events-auto">
-          <a href="#works" className="hover:bg-white hover:text-black px-1">WORKS</a>
+          <Link href="/art"><a className="hover:bg-white hover:text-black px-1">VISUALS</a></Link>
+          <Link href="/music"><a className="hover:bg-white hover:text-black px-1">SONICS</a></Link>
           <a href="#about" className="hover:bg-white hover:text-black px-1">ABOUT</a>
-          <a href="#contact" className="hover:bg-white hover:text-black px-1">CONTACT</a>
         </div>
       </nav>
 
