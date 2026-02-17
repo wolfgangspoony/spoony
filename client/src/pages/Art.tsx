@@ -24,15 +24,15 @@ export default function Art() {
   return (
     <div className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black relative">
       
-      {/* HEADER - Floating, Minimal */}
-      <nav className="fixed top-0 left-0 w-full z-40 flex justify-between items-center p-6 bg-gradient-to-b from-black/80 to-transparent">
+      {/* HEADER - Solid Background, No Blur */}
+      <nav className="fixed top-0 left-0 w-full z-40 flex justify-between items-center p-6 bg-[#0d0d0d] border-b border-white/10">
         <Link href="/enter">
-          <a className="font-goth text-2xl hover:text-[#00ff00] transition-colors leading-none mix-blend-difference">
+          <a className="font-goth text-2xl hover:text-[#00ff00] transition-colors leading-none text-white">
             SPOONY
           </a>
         </Link>
         <Link href="/enter">
-          <a className="font-mono text-xs tracking-widest hover:line-through mix-blend-difference">CLOSE</a>
+          <a className="font-mono text-xs tracking-widest hover:line-through text-white">CLOSE</a>
         </Link>
       </nav>
 
@@ -55,7 +55,7 @@ export default function Art() {
                 transition={{ delay: i * 0.1 }}
               >
                 {/* Image */}
-                <div className="w-full relative overflow-hidden mb-4">
+                <div className="w-full relative overflow-hidden mb-4 bg-[#111]">
                   <img 
                     src={piece.src} 
                     alt={piece.title}
@@ -89,7 +89,7 @@ export default function Art() {
           >
             <motion.img 
               src={selectedImage}
-              className="max-w-[90vw] max-h-[90vh] object-contain"
+              className="max-w-[90vw] max-h-[90vh] object-contain border border-[#333]"
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}

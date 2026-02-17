@@ -49,12 +49,12 @@ export default function HomeV3() {
       {/* 2. HERO - Editorial / Poster Style (No more "Tech") */}
       <section className="min-h-screen flex flex-col justify-center items-center relative overflow-hidden pt-20">
         
-        {/* Background Atmosphere */}
+        {/* Background Atmosphere - REMOVED BLUR/GLASSINESS for purer look */}
         <motion.div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] opacity-20 pointer-events-none mix-blend-screen blur-[100px]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] opacity-10 pointer-events-none mix-blend-screen"
           style={{ y: y1 }}
         >
-           <img src={chromeLiquid} className="w-full h-full object-cover" />
+           <img src={chromeLiquid} className="w-full h-full object-cover filter contrast-150 grayscale" />
         </motion.div>
 
         {/* The "Statement" - Big, Bold, Centered like a headline */}
@@ -77,8 +77,8 @@ export default function HomeV3() {
         
         {/* VISUALS PORTAL */}
         <Link href="/art">
-          <div className="relative w-full h-[60vh] md:h-[80vh] border-y border-white/10 group overflow-hidden cursor-none">
-             {/* Hover Background */}
+          <div className="relative w-full h-[60vh] md:h-[80vh] border-y border-white/10 group overflow-hidden cursor-none bg-[#0d0d0d]">
+             {/* Hover Background - SOLID COLOR, NO BLUR */}
              <div className="absolute inset-0 bg-[#00ff00] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
              
              <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
@@ -96,8 +96,8 @@ export default function HomeV3() {
 
         {/* SONICS PORTAL */}
         <Link href="/music">
-          <div className="relative w-full h-[60vh] md:h-[80vh] border-b border-white/10 group overflow-hidden cursor-none">
-             {/* Hover Background */}
+          <div className="relative w-full h-[60vh] md:h-[80vh] border-b border-white/10 group overflow-hidden cursor-none bg-[#0d0d0d]">
+             {/* Hover Background - SOLID COLOR */}
              <div className="absolute inset-0 bg-[#ff00ff] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
              
              <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
