@@ -1,19 +1,17 @@
 import { useEffect, useState, useRef } from "react";
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Link } from "wouter";
 
 // Reuse assets
 import chromeLiquid from "@/assets/images/ethereal-chrome.png";
+import bugGlitch from "@/assets/images/bug-glitch.png";
 
 export default function HomeV2() {
   const { scrollYProgress } = useScroll();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
   
-  // Parallax / distortion effects
-  const y = useTransform(scrollYProgress, [0, 1], [0, -200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [1, 1, 0, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  // Marquee scroll effect
+  const marqueeX = useTransform(scrollYProgress, [0, 1], ["0%", "-50%"]);
 
   useEffect(() => {
     const updateMouse = (e: MouseEvent) => {
@@ -23,134 +21,149 @@ export default function HomeV2() {
     return () => window.removeEventListener("mousemove", updateMouse);
   }, []);
 
+  const works = [
+    { id: "01", title: "BEAUTIFUL NIGHTMARES", type: "Visuals", price: "NFS" },
+    { id: "02", title: "SONIC WARFARE", type: "Audio", price: "LISTEN" },
+    { id: "03", title: "VOID GARDENING", type: "Interactive", price: "ENTER" },
+    { id: "04", title: "GLITCH STUDY_09", type: "Research", price: "READ" },
+  ];
+
   return (
     <motion.div 
-      ref={containerRef}
-      className="min-h-screen bg-[#050505] text-[#e0e0e0] font-mono selection:bg-[#ff00ff] selection:text-white overflow-x-hidden relative"
+      className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
+      transition={{ duration: 1 }}
     >
       
-      {/* BACKGROUND TEXTURE: THE 'NOISE' OF THE CITY */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-0" 
-           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
-      />
-
-      {/* 1. HERO: THE RAW INPUT */}
-      <section className="h-screen w-full flex flex-col justify-center px-6 relative z-10 overflow-hidden">
-        
-        {/* The 'Ghost' in the machine - Large watermark text */}
-        <motion.div style={{ y, opacity }} className="absolute top-0 right-0 text-[20vw] font-goth leading-none text-[#1a1a1a] select-none pointer-events-none mix-blend-difference whitespace-nowrap">
-          BEAUTIFUL<br/>NIGHTMARES
+      {/* 1. SCROLLING MARQUEE HEADER */}
+      <div className="fixed top-0 left-0 w-full bg-[#00ff00] text-black z-50 overflow-hidden border-b-2 border-black py-1">
+        <motion.div style={{ x: marqueeX }} className="whitespace-nowrap flex gap-8 font-bold tracking-widest text-sm md:text-base">
+          {Array(20).fill("WEIRD CORNER // WELCOME TO THE VOID // EST. 2026 // ").map((text, i) => (
+            <span key={i}>{text}</span>
+          ))}
         </motion.div>
+      </div>
 
-        <div className="relative z-20 max-w-4xl">
-           <motion.h1 
-             className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.8] mix-blend-exclusion"
-             initial={{ y: 100, opacity: 0 }}
-             animate={{ y: 0, opacity: 1 }}
-             transition={{ duration: 1, ease: "easeOut" }}
-           >
-             <span className="block hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 transition-all duration-500 cursor-default">I AM THE</span>
-             <span className="block pl-12 md:pl-24 italic font-serif font-light text-[#888]">TRANSLATOR</span>
-             <span className="block text-right pr-4 md:pr-12 text-[#333]">OF THE</span>
-             <span className="block text-5xl md:text-7xl font-mono pt-4 text-[#ff00ff] glitch-text" data-text="NOISE">NOISE</span>
-           </motion.h1>
-
-           <motion.div 
-             className="mt-12 ml-2 md:ml-12 max-w-lg border-l-2 border-[#ff00ff] pl-6 py-2"
-             initial={{ opacity: 0 }}
-             animate={{ opacity: 1 }}
-             transition={{ delay: 0.5, duration: 1 }}
-           >
-             <p className="font-tech text-sm md:text-base leading-relaxed text-neutral-400">
-               RAW TALENT // CONSUMABLE MEDIA. 
-               <br/>
-               FROM A STRUGGLING CITY TO YOUR SCREEN.
-             </p>
-           </motion.div>
+      {/* 2. NAVIGATION (Sticky but minimal) */}
+      <nav className="fixed top-8 left-0 w-full z-40 flex justify-between items-start p-4 mix-blend-difference pointer-events-none">
+        <div className="pointer-events-auto">
+          <Link href="/">
+             <a className="font-goth text-5xl md:text-7xl hover:text-[#00ff00] transition-colors leading-none block">
+               WEIRD<br/>CORNER
+             </a>
+          </Link>
         </div>
-      </section>
-
-      {/* 2. NAVIGATION: SCATTERED FRAGMENTS */}
-      <nav className="fixed bottom-8 left-6 z-50 mix-blend-exclusion flex flex-col gap-1 text-xs md:text-sm font-bold tracking-widest">
-         <Link href="/"><a className="hover:text-[#ff00ff] transition-colors">[ RESET ]</a></Link>
-         <a href="#projects" className="hover:text-[#ff00ff] transition-colors">[ PROJECTS ]</a>
-         <a href="#about" className="hover:text-[#ff00ff] transition-colors">[ SIGNAL ]</a>
+        <div className="flex flex-col text-right font-tech text-xs gap-1 pointer-events-auto">
+          <a href="#works" className="hover:bg-white hover:text-black px-1">WORKS</a>
+          <a href="#about" className="hover:bg-white hover:text-black px-1">ABOUT</a>
+          <a href="#contact" className="hover:bg-white hover:text-black px-1">CONTACT</a>
+        </div>
       </nav>
 
-      {/* 3. CONTENT STREAM: THE 'FEED' */}
-      <section id="projects" className="min-h-screen px-6 py-24 relative z-10 border-t border-[#222]">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-24 gap-x-8">
-          
-          {/* Item 01 */}
-          <div className="md:col-span-8 md:col-start-1 group">
-             <div className="border-b border-white mb-4 pb-2 flex justify-between items-baseline">
-                <h2 className="text-4xl font-goth">SONIC WARFARE</h2>
-                <span className="font-tech text-[#ff00ff]">01</span>
-             </div>
-             <p className="text-xl md:text-2xl font-light leading-tight text-neutral-300 mb-8 max-w-2xl">
-               Distorted kicks and ethereal pads. The sound of a city breathing through a broken lung.
-             </p>
-             <div className="w-full h-[400px] bg-[#111] relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#ff00ff]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-4 left-4 font-mono text-xs text-[#ff00ff] opacity-0 group-hover:opacity-100 transition-opacity delay-100">
-                  [ LISTEN NOW ]
-                </div>
-             </div>
-          </div>
-
-          {/* Item 02 - Offset */}
-          <div className="md:col-span-6 md:col-start-6 group mt-12 md:mt-0">
-             <div className="border-b border-white mb-4 pb-2 flex justify-between items-baseline">
-                <h2 className="text-4xl font-goth">DIGITAL ROT</h2>
-                <span className="font-tech text-[#ff00ff]">02</span>
-             </div>
-             <p className="text-xl font-light leading-tight text-neutral-300 mb-8">
-               Visual experiments in data degradation.
-             </p>
-             <div className="w-full h-[500px] bg-[#111] relative overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
-                {/* Abstract shape */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                   <div className="w-32 h-32 border border-white/20 rounded-full animate-ping" />
-                </div>
-             </div>
-          </div>
-
+      {/* 3. HERO MANIFESTO (The "Insane" Wall of Text) */}
+      <section className="pt-40 pb-20 px-4 md:px-8 border-b border-white/20 min-h-screen flex flex-col justify-end relative">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] opacity-30 pointer-events-none z-0">
+           <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow" />
         </div>
 
+        <div className="relative z-10 max-w-6xl mx-auto w-full">
+           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-justify uppercase tracking-tighter opacity-90 mix-blend-exclusion">
+             I WANT TO MAKE MY WEBSITE INTO MY <span className="text-[#00ff00]">SPECIAL SLICE</span> OF THE INTERNET, A WEIRD CORNER FOR JUST ANYTHING WEIRD AND CRAZY THAT I DO. A WAY TO SEE ALL THE PROJECTS IM WORKING ON IF YOU ARE A FAN.
+           </h1>
+           <div className="mt-12 flex justify-between items-end border-t border-white pt-4">
+             <span className="font-tech text-sm">SCROLL_VELOCITY: 1.0</span>
+             <span className="font-goth text-4xl animate-pulse">↓</span>
+           </div>
+        </div>
       </section>
 
-      {/* 4. THE MANIFESTO: NO LONGER HIDDEN */}
-      <section id="about" className="py-32 px-6 bg-[#ff00ff] text-black selection:bg-black selection:text-[#ff00ff]">
-         <div className="max-w-6xl mx-auto">
-            <h3 className="font-tech text-xs mb-8 border-b border-black pb-2">CORE_MEMORY_DUMP</h3>
-            <p className="text-3xl md:text-5xl font-bold leading-tight uppercase tracking-tight">
-              I AM NOT CONCERNED WITH TOYS. I WANT THIS TO FEEL LIKE A WORLD YOU ENTER. 
-              <span className="opacity-50"> A PLACE WHERE THE PRETTY AND THE NASTY COEXIST.</span>
-              <br/><br/>
-              HIGH FASHION SURVIVALISM. 
-              <br/>
-              <span className="font-serif italic font-normal lowercase">cigarettes, bugs, death metal, and gradients.</span>
+      {/* 4. THE GRID (Shop-style but for Art) */}
+      <section id="works" className="px-4 md:px-8 py-20 bg-neutral-900 border-b border-white/20">
+        <div className="flex justify-between items-end mb-12">
+            <h2 className="font-goth text-6xl md:text-8xl">ARTIFACTS</h2>
+            <span className="font-tech text-[#00ff00]">[04] ITEMS FOUND</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/20 border border-white/20">
+          {works.map((work, i) => (
+            <div key={i} className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-[#00ff00]">
+              
+              {/* Image Container */}
+              <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
+                <img src={bugGlitch} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-[#00ff00]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+
+              {/* Info */}
+              <div className="space-y-2 relative z-10">
+                <div className="flex justify-between items-start">
+                    <h3 className="font-bold text-xl leading-none max-w-[70%]">{work.title}</h3>
+                    <span className="font-tech text-xs bg-white text-black px-1">{work.id}</span>
+                </div>
+                <p className="font-tech text-xs text-neutral-400">{work.type}</p>
+                
+                <button className="w-full py-3 mt-4 border border-white/20 hover:bg-[#00ff00] hover:text-black hover:border-[#00ff00] transition-colors font-tech text-sm uppercase">
+                  {work.price}
+                </button>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. TEXTURE BREAK */}
+      <section className="py-32 px-4 relative overflow-hidden bg-[#00ff00] text-black">
+         <div className="max-w-7xl mx-auto text-center relative z-10">
+            <p className="font-goth text-[10vw] leading-[0.8] mix-blend-multiply">
+              BEAUTIFUL<br/>NIGHTMARES
             </p>
          </div>
       </section>
 
-      {/* CUSTOM CURSOR: THE 'PRESENCE' */}
-      <motion.div 
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-[#ff00ff] pointer-events-none z-50 mix-blend-difference"
-        animate={{ 
-          x: mousePosition.x - 16, 
-          y: mousePosition.y - 16,
-          scale: [1, 1.2, 1],
-        }}
-        transition={{ duration: 0.2 }}
-      >
-        <div className="absolute inset-0 bg-[#ff00ff] opacity-20 blur-md rounded-full" />
-      </motion.div>
+      {/* 6. MANIFESTO V2 (The Artist Statement) */}
+      <section id="about" className="py-20 px-4 md:px-8 max-w-5xl mx-auto">
+        <div className="font-mono text-xs md:text-sm leading-relaxed text-justify uppercase space-y-8">
+          <p>
+            I AM NOT CONCERNED WITH TOYS IN THE INTERACTIVE PLAYGROUND SENSE BUT I DO WANT IT TO FEEL LIKE A WORLD YOU ENTER. YOUR MOUSE OR FINGER SCROLLING SHOULD FEEL LIKE YOU ARE EFFECTING THE SPACE A BIT. IT SHOULD FEEL LIKE ITS OWN SPACE A BIT, WITH ITS OWN UNIQUE BUT TRENDY ART STYLE.
+          </p>
+          <p>
+            I LIKE TO FIND BEAUTY IN BOTH THE CLEAN, PRETTY, SOFT, GRADIENTS, BUT ALSO THE NASTY, DARK, TWISTED, HIGHLY SATURATED, GROSS, CIGARETTES AND BUGS AND DEATH METAL WORLD. I MAKE ELECTRONIC MUSIC THAT SOUNDS LIKE ALL THIS.
+          </p>
+        </div>
+      </section>
 
+      {/* FOOTER */}
+      <footer className="border-t border-white/20 p-8 md:p-12 flex flex-col md:flex-row justify-between items-end gap-8">
+        <div className="flex flex-col gap-2">
+           <h2 className="font-goth text-4xl">WEIRD CORNER</h2>
+           <p className="font-tech text-xs text-neutral-500 max-w-xs">
+             A digital archive of experiments, failures, and accidental successes.
+           </p>
+        </div>
+        
+        <div className="grid grid-cols-2 gap-8 text-sm font-mono">
+           <div className="flex flex-col gap-2">
+             <span className="text-neutral-500 mb-2">SOCIALS</span>
+             <a href="#" className="hover:text-[#00ff00]">INSTAGRAM</a>
+             <a href="#" className="hover:text-[#00ff00]">TWITTER</a>
+             <a href="#" className="hover:text-[#00ff00]">SOUNDCLOUD</a>
+           </div>
+           <div className="flex flex-col gap-2">
+             <span className="text-neutral-500 mb-2">LEGAL</span>
+             <a href="#" className="hover:text-[#00ff00]">TERMS</a>
+             <a href="#" className="hover:text-[#00ff00]">PRIVACY</a>
+             <span className="text-neutral-500">© 2026</span>
+           </div>
+        </div>
+      </footer>
+
+      {/* Cursor */}
+      <motion.div 
+        className="fixed w-4 h-4 bg-[#00ff00] rounded-none pointer-events-none z-50 mix-blend-difference"
+        animate={{ x: mousePosition.x - 8, y: mousePosition.y - 8 }}
+      />
     </motion.div>
   );
 }
