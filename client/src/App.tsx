@@ -10,16 +10,18 @@ import HomeV3 from "@/pages/HomeV3";
 import HomeV4 from "@/pages/HomeV4";
 import HomeV5 from "@/pages/HomeV5";
 import HomeV6 from "@/pages/HomeV6";
+import HomeV7 from "@/pages/HomeV7";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={HomeV6} />
+      <Route path="/" component={HomeV7} />
       <Route path="/v1" component={Home} />
       <Route path="/v2" component={HomeV2} />
       <Route path="/v3" component={HomeV3} />
       <Route path="/v4" component={HomeV4} />
       <Route path="/v5" component={HomeV5} />
+      <Route path="/v6" component={HomeV6} />
       <Route component={NotFound} />
     </Switch>
   );
