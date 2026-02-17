@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
 import { Link } from "wouter";
 
 // Reuse assets
@@ -9,6 +9,7 @@ import bugGlitch from "@/assets/images/bug-glitch.png";
 export default function HomeV3() {
   const { scrollYProgress } = useScroll();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   
   // Parallax for the background
   const y1 = useTransform(scrollYProgress, [0, 1], [0, 200]);
@@ -21,6 +22,12 @@ export default function HomeV3() {
     window.addEventListener("mousemove", updateMouse);
     return () => window.removeEventListener("mousemove", updateMouse);
   }, []);
+
+  const menuItems = [
+    { id: "VISUALS", label: "VISUALS", sub: "ARCHIVE_01", href: "/art", img: bugGlitch, color: "#00ff00" },
+    { id: "SONICS", label: "SONICS", sub: "ARCHIVE_02", href: "/music", img: chromeLiquid, color: "#ff00ff" },
+    { id: "ABOUT", label: "ABOUT", sub: "INFO_03", href: "#about", img: null, color: "#ffffff" },
+  ];
 
   return (
     <motion.div 
@@ -39,7 +46,7 @@ export default function HomeV3() {
         </motion.div>
       </div>
 
-      {/* 2. NAVIGATION - FIXED THE NESTED ANCHOR TAGS ERROR */}
+      {/* 2. NAVIGATION (Sticky but minimal) */}
       <nav className="fixed top-8 left-0 w-full z-40 flex justify-between items-start p-4 mix-blend-difference pointer-events-none">
         <div className="pointer-events-auto">
           <Link href="/">
@@ -72,15 +79,69 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 4. MAGAZINE LAYOUT - TO BE DESIGNED */}
-      <section id="works" className="min-h-screen bg-[#0d0d0d] flex items-center justify-center border-b border-white/20">
-         <p className="font-tech text-neutral-500 text-xs">[ LAYOUT LOADING... ]</p>
+      {/* 4. THE LIVING DIRECTORY (Digital Zine Layout) */}
+      <section id="works" className="relative w-full min-h-[80vh] flex flex-col justify-center px-4 md:px-8 py-20 bg-[#0d0d0d] overflow-hidden">
+        
+        {/* Floating Image Preview - Follows Cursor loosely */}
+        {menuItems.map((item) => (
+            item.img && (
+                <motion.img
+                    key={item.id}
+                    src={item.img}
+                    className="fixed w-[300px] h-[300px] object-cover z-0 pointer-events-none mix-blend-screen opacity-0"
+                    style={{
+                        top: 0,
+                        left: 0,
+                        x: mousePosition.x + 50,
+                        y: mousePosition.y - 150,
+                    }}
+                    animate={{ 
+                        opacity: hoveredItem === item.id ? 0.8 : 0,
+                        rotate: hoveredItem === item.id ? [0, 5, -5, 0] : 0,
+                        scale: hoveredItem === item.id ? 1 : 0.8
+                    }}
+                    transition={{ duration: 0.3 }}
+                />
+            )
+        ))}
+
+        <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col gap-0 border-t border-white/20">
+            {menuItems.map((item, index) => (
+                <div key={item.id} className="group relative border-b border-white/20">
+                    <Link href={item.href}>
+                        <a 
+                            className="block py-8 md:py-12 w-full flex justify-between items-baseline hover:bg-white/5 transition-colors cursor-pointer"
+                            onMouseEnter={() => setHoveredItem(item.id)}
+                            onMouseLeave={() => setHoveredItem(null)}
+                        >
+                            {/* Left: ID */}
+                            <span className="font-tech text-xs md:text-sm text-neutral-500 group-hover:text-[#00ff00] w-[100px]">
+                                {`0${index + 1}`} // {item.sub}
+                            </span>
+
+                            {/* Center: Main Label (Monospace System Font style) */}
+                            <span 
+                                className="font-mono text-4xl md:text-7xl tracking-tighter group-hover:tracking-normal transition-all duration-300"
+                                style={{ color: hoveredItem === item.id ? item.color : '#f2f2f2' }}
+                            >
+                                {item.label}
+                            </span>
+
+                            {/* Right: Arrow */}
+                            <span className="font-goth text-2xl md:text-4xl opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-4 duration-300">
+                                &rarr;
+                            </span>
+                        </a>
+                    </Link>
+                </div>
+            ))}
+        </div>
       </section>
 
-      {/* 5. TEXTURE BREAK */}
+      {/* 5. TEXTURE BREAK (The Green Bar - User requested to keep this) */}
       <section className="py-32 px-4 relative overflow-hidden bg-[#00ff00] text-black">
          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <p className="font-goth text-[10vw] leading-[0.8] mix-blend-multiply">
+            <p className="font-goth text-[12vw] leading-[0.8] mix-blend-multiply tracking-tighter">
               BEAUTIFUL<br/>NIGHTMARES
             </p>
          </div>
