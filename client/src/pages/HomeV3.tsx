@@ -107,7 +107,7 @@ export default function HomeV3() {
                  </h2>
                  <p className="font-mono text-xs max-w-xs text-[#888] group-hover:text-black uppercase">
                    Digital artifacts, renders, and system failures.
-                   <br/><span className="underline mt-2 inline-block">VIEW ARCHIVE -></span>
+                   <br/><span className="underline mt-2 inline-block">VIEW ARCHIVE &gt;</span>
                  </p>
                </div>
              </div>
@@ -137,7 +137,7 @@ export default function HomeV3() {
                  </h2>
                  <p className="font-mono text-xs max-w-xs ml-auto text-[#888] group-hover:text-black uppercase">
                    Audio experiments, noise, and rhythm.
-                   <br/><span className="underline mt-2 inline-block"><- LISTEN NOW</span>
+                   <br/><span className="underline mt-2 inline-block">&lt;- LISTEN NOW</span>
                  </p>
                </div>
              </div>
