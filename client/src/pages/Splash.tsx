@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "wouter";
-
-// Reuse assets
-import chromeLiquid from "@/assets/images/ethereal-chrome.png";
+import { Link, useLocation } from "wouter";
 
 export default function Splash() {
   const [location, setLocation] = useLocation();
@@ -27,84 +24,73 @@ export default function Splash() {
 
   return (
     <div 
-      className="h-screen w-full bg-[#0d0d0d] text-[#f2f2f2] overflow-hidden relative cursor-none flex items-center justify-center"
+      className="h-screen w-full bg-[#0d0d0d] text-[#f2f2f2] overflow-hidden relative cursor-none flex flex-col items-center justify-center font-mono"
       onClick={handleEnter}
     >
       
-      {/* 1. TEXTURE: Same "Spoony" turbulence as V3 */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.08]" 
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
+      {/* 1. BACKGROUND: Pure digital static, no images */}
+      <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
+           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
       />
 
-      {/* 2. CENTERPIECE: The "Weird Corner" Seal */}
       <AnimatePresence>
         {!isExiting && (
           <motion.div 
-            className="relative z-10 flex flex-col items-center"
-            exit={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
+            className="relative z-10 flex flex-col items-center gap-12"
+            exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
             transition={{ duration: 0.5 }}
           >
             
-            {/* The "Eye" - Liquid Chrome */}
-            <motion.div 
-              className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] mb-8"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            >
-               <img 
-                 src={chromeLiquid} 
-                 className="w-full h-full object-contain filter invert contrast-125 brightness-150 drop-shadow-[0_0_20px_rgba(0,255,0,0.3)]" 
-               />
-            </motion.div>
-
-            {/* The Text - Glitchy Entrance */}
-            <div className="text-center mix-blend-difference space-y-4">
-               <motion.h1 
-                 className="font-goth text-6xl md:text-9xl tracking-tighter hover:text-[#00ff00] transition-colors duration-300 select-none"
-                 initial={{ opacity: 0, y: 20 }}
-                 animate={{ opacity: 1, y: 0 }}
-                 transition={{ delay: 0.2 }}
-               >
+            {/* MAIN TITLE - Massive, clean, aggressive */}
+            <div className="relative group">
+               <h1 className="font-goth text-[15vw] leading-[0.7] tracking-tighter text-white select-none mix-blend-difference group-hover:text-[#00ff00] transition-colors duration-100">
                  SPOONY
-               </motion.h1>
-               
-               <motion.p 
-                 className="font-tech text-xs md:text-sm tracking-[0.5em] uppercase text-[#ff00ff] animate-pulse"
-                 initial={{ opacity: 0 }}
-                 animate={{ opacity: 1 }}
-                 transition={{ delay: 0.5 }}
+               </h1>
+               <div className="absolute top-0 left-0 w-full h-full text-[15vw] leading-[0.7] tracking-tighter text-[#ff00ff] opacity-0 group-hover:opacity-50 group-hover:translate-x-2 transition-all duration-75 pointer-events-none font-goth mix-blend-screen">
+                 SPOONY
+               </div>
+            </div>
+
+            {/* CALL TO ACTION - Blinking Cursor style */}
+            <div className="flex flex-col items-center gap-2">
+               <p className="font-tech text-xs tracking-[0.5em] text-[#666]">
+                 EST. 2026 // WEIRD_CORNER
+               </p>
+               <motion.button 
+                 className="mt-8 px-8 py-3 border border-[#333] hover:border-[#00ff00] hover:bg-[#00ff00] hover:text-black transition-all duration-300 font-tech text-sm uppercase tracking-widest"
+                 whileHover={{ scale: 1.05 }}
+                 whileTap={{ scale: 0.95 }}
                >
-                 [ CLICK_TO_ENTER ]
-               </motion.p>
+                 [ ENTER_SYSTEM ]
+               </motion.button>
             </div>
 
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* 3. TRANSITION OVERLAY */}
+      {/* 3. TRANSITION OVERLAY - The "Power Off" Effect */}
       <AnimatePresence>
         {isExiting && (
           <motion.div 
-            className="absolute inset-0 bg-[#00ff00] z-50"
+            className="absolute inset-0 z-50 bg-white"
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
             exit={{ scaleY: 0 }}
-            transition={{ duration: 0.8, ease: "circInOut" }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
           />
         )}
       </AnimatePresence>
 
       {/* 4. CUSTOM CURSOR */}
       <motion.div 
-        className="fixed w-4 h-4 bg-[#ff00ff] rounded-full pointer-events-none z-[100] mix-blend-difference"
+        className="fixed w-4 h-4 bg-[#00ff00] rounded-none pointer-events-none z-[100] mix-blend-difference rotate-45"
         animate={{ 
           x: mousePosition.x - 8, 
           y: mousePosition.y - 8,
-          scale: isExiting ? 20 : 1
+          scale: isExiting ? 0 : 1
         }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: 0.1 }}
       />
 
     </div>
