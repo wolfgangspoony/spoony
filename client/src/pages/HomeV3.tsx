@@ -6,10 +6,6 @@ import { Link } from "wouter";
 import chromeLiquid from "@/assets/images/ethereal-chrome.png";
 import bugGlitch from "@/assets/images/bug-glitch.png";
 
-// New Magazine Covers
-import magCoverVisuals from "@/assets/images/magazine-cover-visuals.png";
-import magCoverSonics from "@/assets/images/magazine-cover-sonics.png";
-
 export default function HomeV3() {
   const { scrollYProgress } = useScroll();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -25,13 +21,6 @@ export default function HomeV3() {
     return () => window.removeEventListener("mousemove", updateMouse);
   }, []);
 
-  const works = [
-    { id: "01", title: "BEAUTIFUL NIGHTMARES", type: "Visuals", price: "NFS" },
-    { id: "02", title: "SONIC WARFARE", type: "Audio", price: "LISTEN" },
-    { id: "03", title: "VOID GARDENING", type: "Interactive", price: "ENTER" },
-    { id: "04", title: "GLITCH STUDY_09", type: "Research", price: "READ" },
-  ];
-
   return (
     <motion.div 
       className="min-h-screen bg-[#0d0d0d] text-[#f2f2f2] font-mono selection:bg-[#00ff00] selection:text-black overflow-x-hidden"
@@ -40,7 +29,7 @@ export default function HomeV3() {
       transition={{ duration: 1 }}
     >
       
-      {/* 1. SCROLLING MARQUEE HEADER */}
+      {/* 1. SCROLLING MARQUEE HEADER - TOP */}
       <div className="fixed top-0 left-0 w-full bg-[#00ff00] text-black z-50 overflow-hidden border-b-2 border-black py-1">
         <motion.div style={{ x: marqueeX }} className="whitespace-nowrap flex gap-8 font-bold tracking-widest text-sm md:text-base">
           {Array(20).fill("WEIRD CORNER // WELCOME TO THE VOID // EST. 2026 // ").map((text, i) => (
@@ -59,14 +48,13 @@ export default function HomeV3() {
           </Link>
         </div>
         <div className="flex flex-col text-right font-tech text-xs gap-1 pointer-events-auto">
-          {/* UPDATED LINKS TO NEW PAGES */}
           <Link href="/art"><a className="hover:bg-white hover:text-black px-1">VISUALS</a></Link>
           <Link href="/music"><a className="hover:bg-white hover:text-black px-1">SONICS</a></Link>
           <a href="#about" className="hover:bg-white hover:text-black px-1">ABOUT</a>
         </div>
       </nav>
 
-      {/* 3. HERO MANIFESTO (The "Insane" Wall of Text) */}
+      {/* 3. HERO MANIFESTO */}
       <section className="pt-40 pb-20 px-4 md:px-8 border-b border-white/20 min-h-screen flex flex-col justify-end relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] opacity-30 pointer-events-none z-0">
            <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow" />
@@ -83,7 +71,7 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 4. THE GRID (Shop-style but for Art) - UPDATED TO LINK TO NEW PAGES */}
+      {/* 4. THE GRID (Restoring V2 Layout exactly as requested) */}
       <section id="works" className="px-4 md:px-8 py-20 bg-neutral-900 border-b border-white/20">
         <div className="flex justify-between items-end mb-12">
             <h2 className="font-goth text-6xl md:text-8xl">ARTIFACTS</h2>
@@ -163,94 +151,13 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 5. TEXTURE BREAK (The Green Bar - MOVED TO BOTTOM AS REQUESTED) */}
-      <section className="py-20 px-4 relative overflow-hidden bg-[#00ff00] text-black border-y border-black mt-0">
+      {/* 5. TEXTURE BREAK */}
+      <section className="py-32 px-4 relative overflow-hidden bg-[#00ff00] text-black">
          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <p className="font-goth text-[12vw] leading-[0.8] mix-blend-multiply tracking-tighter selection:bg-black selection:text-[#00ff00]">
+            <p className="font-goth text-[10vw] leading-[0.8] mix-blend-multiply">
               BEAUTIFUL<br/>NIGHTMARES
             </p>
-            <div className="mt-8 flex justify-between border-t-2 border-black pt-4 font-mono text-xs md:text-sm font-bold">
-                <span>EST. 2026</span>
-                <span>END OF PAGE</span>
-                <span>VOL. 01</span>
-            </div>
          </div>
-      </section>
-
-      {/* 4. THE PORTAL (Magazine Covers Layout) */}
-      <section id="portal-footer" className="relative min-h-screen bg-[#0d0d0d] flex flex-col items-center justify-center py-20 overflow-hidden border-t border-white/20">
-        
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 max-w-6xl relative z-10">
-            
-            {/* LEFT COVER: VISUALS */}
-            <Link href="/art">
-                <a className="group relative block aspect-[3/4] bg-[#111] border border-white/20 hover:border-[#00ff00] transition-colors duration-500 cursor-pointer">
-                    {/* Image Container with Parallax/Zoom effect */}
-                    <div className="absolute inset-2 overflow-hidden bg-black">
-                        <img 
-                            src={magCoverVisuals} 
-                            className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                        />
-                        {/* Overlay Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90" />
-                    </div>
-
-                    {/* Typography Content */}
-                    <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-between">
-                        <div className="flex justify-between items-start">
-                            <span className="font-tech text-xs text-[#00ff00] border border-[#00ff00] px-2 py-1 bg-black/50 backdrop-blur-sm uppercase tracking-widest">
-                                Issue 01
-                            </span>
-                            <span className="font-goth text-3xl text-white mix-blend-difference group-hover:rotate-45 transition-transform duration-500">&rarr;</span>
-                        </div>
-
-                        <div>
-                            <h2 className="font-ethereal text-5xl md:text-7xl text-white leading-none mb-4 group-hover:text-[#00ff00] transition-colors duration-300">
-                                VISUALS
-                            </h2>
-                            <p className="font-tech text-xs md:text-sm text-neutral-300 max-w-[200px] uppercase border-l-2 border-[#00ff00] pl-4 leading-relaxed">
-                                A curated collection of digital artifacts, renders, and glitched realities.
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </Link>
-
-            {/* RIGHT COVER: SONICS */}
-            <Link href="/music">
-                <a className="group relative block aspect-[3/4] bg-[#111] border border-white/20 hover:border-[#ff00ff] transition-colors duration-500 cursor-pointer md:mt-20">
-                    {/* Image Container */}
-                    <div className="absolute inset-2 overflow-hidden bg-black">
-                        <img 
-                            src={magCoverSonics} 
-                            className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                        />
-                        {/* Overlay Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90" />
-                    </div>
-
-                    {/* Typography Content */}
-                    <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-between">
-                        <div className="flex justify-between items-start">
-                            <span className="font-tech text-xs text-[#ff00ff] border border-[#ff00ff] px-2 py-1 bg-black/50 backdrop-blur-sm uppercase tracking-widest">
-                                Issue 02
-                            </span>
-                            <span className="font-goth text-3xl text-white mix-blend-difference group-hover:rotate-45 transition-transform duration-500">&rarr;</span>
-                        </div>
-
-                        <div>
-                            <h2 className="font-ethereal text-5xl md:text-7xl text-white leading-none mb-4 group-hover:text-[#ff00ff] transition-colors duration-300">
-                                SONICS
-                            </h2>
-                            <p className="font-tech text-xs md:text-sm text-neutral-300 max-w-[200px] uppercase border-l-2 border-[#ff00ff] pl-4 leading-relaxed">
-                                Audio experiments, noise scapes, and rhythmic structures.
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </Link>
-
-        </div>
       </section>
 
       {/* 6. MANIFESTO V2 (The Artist Statement) */}
