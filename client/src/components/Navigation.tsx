@@ -1,9 +1,23 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const { scrollY } = useScroll();
+  
+  // Transform logo size and opacity based on scroll
+  const logoScale = useTransform(scrollY, [0, 100], [1, 0.7]);
+  const navBackground = useTransform(
+    scrollY, 
+    [0, 50], 
+    ["rgba(0,0,0,0)", "rgba(13, 13, 13, 0.8)"]
+  );
+  const navBackdropBlur = useTransform(
+    scrollY,
+    [0, 50],
+    ["blur(0px)", "blur(12px)"]
+  );
 
   const menuItems = [
     { name: "WORKS", href: "#works" },
@@ -16,20 +30,28 @@ export function Navigation() {
   return (
     <>
       <motion.div 
-        className="fixed top-0 left-0 w-full z-50 flex justify-between items-center p-4 mix-blend-difference text-white"
+        className="fixed top-0 left-0 w-full z-50 flex justify-between items-center p-4 lg:p-6 transition-colors duration-300 border-b border-transparent"
+        style={{ 
+          backgroundColor: navBackground,
+          backdropFilter: navBackdropBlur,
+          borderBottomColor: useTransform(scrollY, [0, 50], ["rgba(255,255,255,0)", "rgba(255,255,255,0.1)"])
+        }}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: "circOut" }}
       >
         <Link href="/">
-          <a className="font-goth text-4xl hover:text-acid transition-colors cursor-pointer">
+          <motion.a 
+            className="font-goth text-2xl md:text-4xl text-white hover:text-acid transition-colors cursor-pointer block"
+            style={{ scale: logoScale, transformOrigin: "left center" }}
+          >
             WEIRD CORNER
-          </a>
+          </motion.a>
         </Link>
 
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className="font-tech text-sm uppercase tracking-widest border border-white px-4 py-2 hover:bg-white hover:text-black transition-all"
+          className="font-tech text-xs md:text-sm uppercase tracking-widest border border-white/50 px-3 py-1.5 md:px-4 md:py-2 hover:bg-white hover:text-black hover:border-white transition-all bg-black/50 backdrop-blur-sm"
         >
           {isOpen ? "CLOSE_FILE" : "OPEN_FILE"}
         </button>

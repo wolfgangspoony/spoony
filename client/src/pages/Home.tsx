@@ -50,20 +50,20 @@ export default function Home() {
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 text-center mix-blend-difference">
+        <div className="relative z-10 text-center mix-blend-difference px-4">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
             transition={{ duration: 1.5, ease: "anticipate" }}
           >
-            <h1 className="font-goth text-[15vw] leading-[0.8] text-white tracking-tighter">
+            <h1 className="font-goth text-[12vw] md:text-[15vw] leading-[0.8] text-white tracking-tighter select-none">
               DIGITAL<br/>
-              <span className="text-acid">GARDEN</span>
+              <span className="text-acid outline-text">GARDEN</span>
             </h1>
           </motion.div>
           
           <motion.div 
-            className="mt-8 font-tech text-sm tracking-[0.5em] text-neutral-400"
+            className="mt-8 font-tech text-xs md:text-sm tracking-[0.3em] md:tracking-[0.5em] text-neutral-400 bg-black/40 inline-block px-4 py-1 backdrop-blur-sm border border-white/10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 1 }}
@@ -86,16 +86,15 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 relative z-10">
           
-          {/* Text Block */}
           <div className="flex flex-col justify-center space-y-8">
-            <h2 className="font-ethereal text-6xl md:text-8xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-neutral-500">
+            <h2 className="font-ethereal text-5xl md:text-8xl font-bold text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
               Beautiful<br/>Nightmares
             </h2>
-            <p className="font-tech text-neutral-400 text-lg leading-relaxed border-l-2 border-acid pl-6">
+            <p className="font-tech text-neutral-400 text-base md:text-lg leading-relaxed border-l-2 border-acid pl-6 backdrop-blur-sm bg-black/20 p-4 rounded-r-lg">
               I collect the fragments of the internet that shouldn't exist. 
               Glitches, lost data, and the static between stations.
             </p>
-            <button className="self-start px-8 py-3 bg-acid text-black font-tech font-bold hover:bg-white transition-colors skew-x-[-12deg]">
+            <button className="self-start px-8 py-3 bg-acid text-black font-tech font-bold hover:bg-white hover:scale-105 active:scale-95 transition-all skew-x-[-12deg] shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)] hover:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.5)]">
               VIEW_PROJECTS
             </button>
           </div>
