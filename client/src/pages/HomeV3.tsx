@@ -79,62 +79,85 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 4. THE LIVING DIRECTORY (Digital Zine Layout) */}
-      <section id="works" className="relative w-full min-h-[80vh] flex flex-col justify-center px-4 md:px-8 py-20 bg-[#0d0d0d] overflow-hidden">
+      {/* 4. THE DECONSTRUCTED SPREAD (Magazine Editorial Layout) */}
+      <section id="works" className="relative w-full min-h-screen bg-[#0d0d0d] flex flex-col relative overflow-hidden border-t border-white/20">
         
-        {/* Floating Image Preview - Follows Cursor loosely */}
-        {menuItems.map((item) => (
-            item.img && (
-                <motion.img
-                    key={item.id}
-                    src={item.img}
-                    className="fixed w-[300px] h-[300px] object-cover z-0 pointer-events-none mix-blend-screen opacity-0"
-                    style={{
-                        top: 0,
-                        left: 0,
-                        x: mousePosition.x + 50,
-                        y: mousePosition.y - 150,
-                    }}
-                    animate={{ 
-                        opacity: hoveredItem === item.id ? 0.8 : 0,
-                        rotate: hoveredItem === item.id ? [0, 5, -5, 0] : 0,
-                        scale: hoveredItem === item.id ? 1 : 0.8
-                    }}
-                    transition={{ duration: 0.3 }}
-                />
-            )
-        ))}
-
-        <div className="relative z-10 w-full flex flex-col gap-0 border-t-2 border-white">
-            {menuItems.map((item, index) => (
-                <div key={item.id} className="group relative border-b-2 border-white">
-                    <Link href={item.href}>
-                        <a 
-                            className="block py-6 md:py-8 w-full flex flex-col md:flex-row justify-between items-start md:items-baseline hover:bg-white hover:text-black transition-colors cursor-pointer px-4 md:px-0"
-                            onMouseEnter={() => setHoveredItem(item.id)}
-                            onMouseLeave={() => setHoveredItem(null)}
-                        >
-                            {/* Left: Raw Index */}
-                            <span className="font-mono text-sm md:text-base mb-2 md:mb-0 w-[100px] shrink-0">
-                                ({index + 1})
-                            </span>
-
-                            {/* Center: Main Label - MASSIVE & RAW */}
-                            <span 
-                                className="font-goth text-6xl md:text-9xl tracking-tight leading-[0.8] uppercase w-full text-left"
-                            >
-                                {item.label}
-                            </span>
-
-                            {/* Right: Description (Magazine style) */}
-                            <span className="font-mono text-xs md:text-sm uppercase text-right w-[200px] shrink-0 mt-2 md:mt-0 hidden md:block opacity-50 group-hover:opacity-100">
-                                [ {item.sub.replace('_', ' ')} ]
-                            </span>
-                        </a>
-                    </Link>
-                </div>
+        {/* Background Grid/Lines for Structure */}
+        <div className="absolute inset-0 grid grid-cols-12 gap-4 pointer-events-none opacity-20">
+            {Array(12).fill(0).map((_, i) => (
+                <div key={i} className="border-r border-white/30 h-full" />
             ))}
         </div>
+
+        {/* VISUALS SECTION - Top Left / Asymmetrical */}
+        <div className="relative z-10 w-full md:w-2/3 h-[50vh] border-b border-white/20 md:border-r md:border-b-0 group">
+            <Link href="/art">
+                <a className="block w-full h-full relative p-8 md:p-12 flex flex-col justify-between hover:bg-white hover:text-black transition-colors duration-500 cursor-pointer overflow-hidden">
+                    
+                    {/* Hover Image Reveal - Large & Fixed */}
+                    <img 
+                        src={bugGlitch} 
+                        className="absolute right-0 top-0 w-1/2 h-full object-cover opacity-0 group-hover:opacity-100 mix-blend-multiply transition-opacity duration-500 grayscale group-hover:grayscale-0"
+                    />
+
+                    <div className="relative z-20">
+                        <span className="font-mono text-xs tracking-widest">[ FIG. 01 ]</span>
+                        <h2 className="font-tech text-6xl md:text-8xl font-bold tracking-tighter mt-4 mix-blend-difference group-hover:mix-blend-normal">
+                            VISUALS
+                        </h2>
+                    </div>
+
+                    <div className="relative z-20 flex justify-between items-end border-t border-current pt-4">
+                        <p className="font-mono text-xs max-w-[200px] uppercase leading-tight">
+                            Digital artifacts, renders, and glitched realities.
+                        </p>
+                        <span className="font-goth text-4xl transform group-hover:rotate-12 transition-transform duration-300">&rarr;</span>
+                    </div>
+                </a>
+            </Link>
+        </div>
+
+        {/* SONICS SECTION - Bottom Right / Asymmetrical offset */}
+        <div className="relative z-10 w-full md:w-2/3 md:ml-auto h-[50vh] border-b border-white/20 md:border-l md:border-b-0 group">
+            <Link href="/music">
+                <a className="block w-full h-full relative p-8 md:p-12 flex flex-col justify-between hover:bg-white hover:text-black transition-colors duration-500 cursor-pointer overflow-hidden">
+                    
+                    {/* Hover Image Reveal - Large & Fixed */}
+                    <img 
+                        src={chromeLiquid} 
+                        className="absolute left-0 top-0 w-1/2 h-full object-cover opacity-0 group-hover:opacity-100 mix-blend-multiply transition-opacity duration-500 grayscale group-hover:grayscale-0"
+                    />
+
+                    <div className="relative z-20 text-right">
+                        <span className="font-mono text-xs tracking-widest">[ FIG. 02 ]</span>
+                        <h2 className="font-tech text-6xl md:text-8xl font-bold tracking-tighter mt-4 mix-blend-difference group-hover:mix-blend-normal">
+                            SONICS
+                        </h2>
+                    </div>
+
+                    <div className="relative z-20 flex justify-between items-end border-t border-current pt-4 flex-row-reverse">
+                        <p className="font-mono text-xs max-w-[200px] uppercase leading-tight text-right">
+                            Audio experiments, noise scapes, and rhythm.
+                        </p>
+                        <span className="font-goth text-4xl transform group-hover:-rotate-12 transition-transform duration-300">&larr;</span>
+                    </div>
+                </a>
+            </Link>
+        </div>
+
+        {/* ABOUT / FOOTNOTE - Spanning Bottom */}
+        <div className="w-full border-b border-white/20 p-4 flex justify-between items-center bg-[#0d0d0d] hover:bg-[#00ff00] hover:text-black transition-colors cursor-pointer group">
+             <Link href="#about">
+                <a className="w-full flex justify-between items-center">
+                    <span className="font-mono text-xs">[ INFO_03 ]</span>
+                    <span className="font-tech text-xl tracking-widest uppercase group-hover:tracking-[0.5em] transition-all duration-500">
+                        ABOUT THE ARTIST
+                    </span>
+                    <span className="font-mono text-xs">[ READ ]</span>
+                </a>
+             </Link>
+        </div>
+
       </section>
 
       {/* 5. TEXTURE BREAK (The Green Bar - User requested to keep this) */}
