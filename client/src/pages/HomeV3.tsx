@@ -105,31 +105,30 @@ export default function HomeV3() {
             )
         ))}
 
-        <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col gap-0 border-t border-white/20">
+        <div className="relative z-10 w-full flex flex-col gap-0 border-t-2 border-white">
             {menuItems.map((item, index) => (
-                <div key={item.id} className="group relative border-b border-white/20">
+                <div key={item.id} className="group relative border-b-2 border-white">
                     <Link href={item.href}>
                         <a 
-                            className="block py-8 md:py-12 w-full flex justify-between items-baseline hover:bg-white/5 transition-colors cursor-pointer"
+                            className="block py-6 md:py-8 w-full flex flex-col md:flex-row justify-between items-start md:items-baseline hover:bg-white hover:text-black transition-colors cursor-pointer px-4 md:px-0"
                             onMouseEnter={() => setHoveredItem(item.id)}
                             onMouseLeave={() => setHoveredItem(null)}
                         >
-                            {/* Left: ID */}
-                            <span className="font-tech text-xs md:text-sm text-neutral-500 group-hover:text-[#00ff00] w-[100px]">
-                                {`0${index + 1}`} // {item.sub}
+                            {/* Left: Raw Index */}
+                            <span className="font-mono text-sm md:text-base mb-2 md:mb-0 w-[100px] shrink-0">
+                                ({index + 1})
                             </span>
 
-                            {/* Center: Main Label (Monospace System Font style) */}
+                            {/* Center: Main Label - MASSIVE & RAW */}
                             <span 
-                                className="font-mono text-4xl md:text-7xl tracking-tighter group-hover:tracking-normal transition-all duration-300"
-                                style={{ color: hoveredItem === item.id ? item.color : '#f2f2f2' }}
+                                className="font-goth text-6xl md:text-9xl tracking-tight leading-[0.8] uppercase w-full text-left"
                             >
                                 {item.label}
                             </span>
 
-                            {/* Right: Arrow */}
-                            <span className="font-goth text-2xl md:text-4xl opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-4 duration-300">
-                                &rarr;
+                            {/* Right: Description (Magazine style) */}
+                            <span className="font-mono text-xs md:text-sm uppercase text-right w-[200px] shrink-0 mt-2 md:mt-0 hidden md:block opacity-50 group-hover:opacity-100">
+                                [ {item.sub.replace('_', ' ')} ]
                             </span>
                         </a>
                     </Link>
