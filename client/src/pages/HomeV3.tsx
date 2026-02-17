@@ -162,39 +162,11 @@ export default function HomeV3() {
     sessionStorage.setItem("hasVisited", "true");
   };
 
-  const artifacts = [
-    { 
-      id: "01", 
-      title: "VISUALS", 
-      subtitle: "Archive / Renders", 
-      link: "/art",
-      img: bugGlitch,
-      meta: "VOL.01" 
-    },
-    { 
-      id: "02", 
-      title: "SONICS", 
-      subtitle: "Audio / Noise", 
-      link: "/music",
-      img: chromeLiquid,
-      meta: "VOL.02" 
-    },
-    { 
-      id: "03", 
-      title: "VOID", 
-      subtitle: "Locked Content", 
-      link: "#",
-      img: null,
-      meta: "LOCKED" 
-    },
-    { 
-      id: "04", 
-      title: "RESEARCH", 
-      subtitle: "Data Archive", 
-      link: "#",
-      img: null,
-      meta: "LOCKED" 
-    }
+  const works = [
+    { id: "01", title: "BEAUTIFUL NIGHTMARES", type: "Visuals", price: "NFS" },
+    { id: "02", title: "SONIC WARFARE", type: "Audio", price: "LISTEN" },
+    { id: "03", title: "VOID GARDENING", type: "Interactive", price: "ENTER" },
+    { id: "04", title: "GLITCH STUDY_09", type: "Research", price: "READ" },
   ];
 
   return (
@@ -252,98 +224,85 @@ export default function HomeV3() {
           </div>
         </section>
 
-          {/* 4. ARTIFACTS SECTION - REFINED (Clean Editorial / Readable) */}
-        <section id="works" className="relative bg-[#0d0d0d] border-b border-white/20 min-h-screen flex flex-col">
-          
-          {/* Header Strip */}
-          <div className="w-full border-b border-white/20 py-8 px-4 md:px-8 flex justify-between items-end sticky top-0 z-30 bg-[#0d0d0d]">
-              <h2 className="font-goth text-6xl md:text-8xl leading-none">ARTIFACTS</h2>
+        {/* 4. ARTIFACTS GRID (REVERTED TO NEUBRUTALIST GRID) */}
+        <section id="works" className="px-4 md:px-8 py-20 bg-neutral-900 border-b border-white/20">
+          <div className="flex justify-between items-end mb-12">
+              <h2 className="font-goth text-6xl md:text-8xl">ARTIFACTS</h2>
+              <span className="font-tech text-[#00ff00]">[04] ITEMS FOUND</span>
           </div>
 
-          {/* THE LIST - Clean, High Contrast, Readable */}
-          <div className="flex-1 flex flex-col relative z-20">
-             
-             {/* 1. VISUALS */}
-             <div 
-               className="group relative border-b border-white/20 hover:bg-[#f2f2f2] hover:text-black transition-colors duration-200 cursor-pointer overflow-hidden"
-               onMouseEnter={() => setHoveredArtifact('visuals')}
-               onMouseLeave={() => setHoveredArtifact(null)}
-             >
-               <Link href="/art">
-                 <a className="block w-full h-full py-12 px-4 md:px-8 relative z-20">
-                   <div className="flex items-center justify-between">
-                      <h2 className="font-goth text-6xl md:text-8xl tracking-tight uppercase group-hover:translate-x-4 transition-transform duration-300">
-                        VISUALS
-                      </h2>
-                      <span className="font-mono text-sm uppercase tracking-widest border border-current px-4 py-1 rounded-full group-hover:bg-black group-hover:text-white transition-colors">
-                        Enter Gallery
-                      </span>
-                   </div>
-                   <p className="mt-4 font-mono text-sm max-w-md text-neutral-500 group-hover:text-neutral-600">
-                     A collection of digital renders, glitch art, and visual experiments.
-                   </p>
-                 </a>
-               </Link>
-               {/* Subtle Hover Image (Fixed Position / Background feel) */}
-               <div className="absolute top-0 right-0 h-full w-1/3 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-multiply">
-                  <img src={bugGlitch} className="w-full h-full object-cover" />
-               </div>
-             </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/20 border border-white/20">
+            
+            {/* 1. VISUALS */}
+            <Link href="/art">
+              <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-[#00ff00] cursor-pointer">
+                <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
+                  <img src={bugGlitch} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-[#00ff00]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <div className="space-y-2 relative z-10">
+                  <div className="flex justify-between items-start">
+                      <h3 className="font-bold text-xl leading-none max-w-[70%]">VISUALS</h3>
+                      <span className="font-tech text-xs bg-white text-black px-1">01</span>
+                  </div>
+                  <p className="font-tech text-xs text-neutral-400">Gallery / Archive</p>
+                  <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#00ff00] group-hover:text-black group-hover:border-[#00ff00] transition-colors font-tech text-sm uppercase">
+                    ENTER &rarr;
+                  </button>
+                </div>
+              </div>
+            </Link>
 
-             {/* 2. SONICS */}
-             <div 
-               className="group relative border-b border-white/20 hover:bg-[#f2f2f2] hover:text-black transition-colors duration-200 cursor-pointer overflow-hidden"
-               onMouseEnter={() => setHoveredArtifact('sonics')}
-               onMouseLeave={() => setHoveredArtifact(null)}
-             >
-               <Link href="/music">
-                 <a className="block w-full h-full py-12 px-4 md:px-8 relative z-20">
-                   <div className="flex items-center justify-between">
-                      <h2 className="font-goth text-6xl md:text-8xl tracking-tight uppercase group-hover:translate-x-4 transition-transform duration-300">
-                        SONICS
-                      </h2>
-                      <span className="font-mono text-sm uppercase tracking-widest border border-current px-4 py-1 rounded-full group-hover:bg-black group-hover:text-white transition-colors">
-                        Listen
-                      </span>
-                   </div>
-                   <p className="mt-4 font-mono text-sm max-w-md text-neutral-500 group-hover:text-neutral-600">
-                     Audio works, noise scapes, and rhythmic structures.
-                   </p>
-                 </a>
-               </Link>
-               {/* Subtle Hover Image */}
-               <div className="absolute top-0 right-0 h-full w-1/3 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-multiply">
-                  <img src={chromeLiquid} className="w-full h-full object-cover" />
-               </div>
-             </div>
+            {/* 2. SONICS */}
+            <Link href="/music">
+              <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-[#ff00ff] cursor-pointer">
+                <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
+                  <img src={chromeLiquid} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-[#ff00ff]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <div className="space-y-2 relative z-10">
+                  <div className="flex justify-between items-start">
+                      <h3 className="font-bold text-xl leading-none max-w-[70%]">SONICS</h3>
+                      <span className="font-tech text-xs bg-white text-black px-1">02</span>
+                  </div>
+                  <p className="font-tech text-xs text-neutral-400">Audio / Noise</p>
+                  <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#ff00ff] group-hover:text-black group-hover:border-[#ff00ff] transition-colors font-tech text-sm uppercase">
+                    LISTEN &rarr;
+                  </button>
+                </div>
+              </div>
+            </Link>
 
-             {/* 3. VOID (Simplified) */}
-             <div className="group relative border-b border-white/20 opacity-50 cursor-not-allowed py-12 px-4 md:px-8">
-                 <div className="flex items-center justify-between">
-                    <h2 className="font-goth text-6xl md:text-8xl tracking-tight uppercase text-neutral-600">
-                      VOID
-                    </h2>
-                    <span className="font-mono text-xs uppercase tracking-widest">
-                      Coming Soon
-                    </span>
-                 </div>
-             </div>
+            {/* 3. VOID */}
+            <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-white opacity-50 cursor-not-allowed">
+              <div className="w-full aspect-square bg-neutral-900 mb-4 flex items-center justify-center">
+                 <span className="font-tech text-xs text-[#333]">LOCKED</span>
+              </div>
+              <div className="space-y-2 relative z-10">
+                  <div className="flex justify-between items-start">
+                      <h3 className="font-bold text-xl leading-none max-w-[70%] text-[#666]">VOID</h3>
+                      <span className="font-tech text-xs bg-[#333] text-[#666] px-1">03</span>
+                  </div>
+                  <p className="font-tech text-xs text-neutral-600">Coming Soon</p>
+              </div>
+            </div>
 
-             {/* 4. RESEARCH (Simplified) */}
-             <div className="group relative border-b border-white/20 opacity-50 cursor-not-allowed py-12 px-4 md:px-8">
-                 <div className="flex items-center justify-between">
-                    <h2 className="font-goth text-6xl md:text-8xl tracking-tight uppercase text-neutral-600">
-                      RESEARCH
-                    </h2>
-                    <span className="font-mono text-xs uppercase tracking-widest">
-                      Coming Soon
-                    </span>
-                 </div>
-             </div>
+            {/* 4. RESEARCH */}
+            <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-white opacity-50 cursor-not-allowed">
+              <div className="w-full aspect-square bg-neutral-900 mb-4 flex items-center justify-center">
+                 <span className="font-tech text-xs text-[#333]">LOCKED</span>
+              </div>
+              <div className="space-y-2 relative z-10">
+                  <div className="flex justify-between items-start">
+                      <h3 className="font-bold text-xl leading-none max-w-[70%] text-[#666]">RESEARCH</h3>
+                      <span className="font-tech text-xs bg-[#333] text-[#666] px-1">04</span>
+                  </div>
+                  <p className="font-tech text-xs text-neutral-600">Coming Soon</p>
+              </div>
+            </div>
 
           </div>
         </section>
-
 
         {/* 5. TEXTURE BREAK (RESTORED MINIMALISM) */}
         <section className="py-32 px-4 relative overflow-hidden bg-[#00ff00] text-black border-y border-black">
