@@ -83,21 +83,21 @@
 - **Transition:** Hard Green Wipe → "LOADING..." → Sudden drop into the Main Site (V3/V2 Hybrid).
 - **Attitude:** It demands interaction ("CLICK ANYWHERE TO ENTER") but rewards it instantly.
 
-**Why it worked (The "Cooking" Definition):**
-- **Dynamic Experience vs. Static Design:** It wasn't just a font change; it was a *moment* in time.
-- **Narrative:** Splash (The Gate) → Interaction (The Key) → Transition (The Warp) → Site (The World).
-- **No Fluff:** We stripped away the "spinning lima bean," the "liquid chrome," and the "dreamy blur." We went back to raw, hard vector edges and high contrast.
-- **Snappy:** The animation isn't slow or "cinematic" in a movie way; it's fast, glitchy, and digital.
+**Why it worked (The Real Definition of "Cooking"):**
+- **Taste & Execution:** It wasn't just about adding animation; it was about *executing the vision well*.
+- **Confidence:** It stripped away the fluff (spinny blobs, blurry backgrounds) and committed to the core aesthetic (Text + Color + Glitch).
+- **Intentionality:** Every element felt like it belonged in the "Spoony" world. It wasn't a template; it was a crafted experience.
+- **Dynamic:** It created a *moment*—a sequence of events (Gate → Key → Warp) that felt cohesive and cool.
 
 ---
 
 ## CRITICAL LESSONS FOR FUTURE ITERATIONS
 
-1.  **"COOKING" = BUILDING A MOMENT, NOT JUST A LAYOUT.**
-    - Don't just change the CSS of a static page.
-    - Create a *sequence* of events. How does the user *arrive*? How do they *enter*?
-    - "Lateral moves" (changing fonts/colors aimlessly) are failures.
-    - "Vertical moves" (adding depth, interaction, and transition) are successes.
+1.  **"COOKING" = DOING THE CRAFT WELL.**
+    - It's not just about "dynamic movement" or "tech features."
+    - It's about **Quality** and **Taste**.
+    - When we "cook," we are making design choices that elevate the material, not just changing things for the sake of change.
+    - If a static page looks perfect, *that* is cooking. If an animation feels perfect, *that* is cooking.
 
 2.  **DO NOT BE LITERAL.**
     - If the user says "Human Cigarette," do *not* write "Human Cigarette" on the screen. Make the site *feel* like smoke and ash (subtly) or just embody the attitude.
