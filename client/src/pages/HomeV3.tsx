@@ -1,10 +1,9 @@
-import { useEffect, useState, useRef } from "react";
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 
 // Reuse assets
 import chromeLiquid from "@/assets/images/ethereal-chrome.png";
-import bugGlitch from "@/assets/images/bug-glitch.png";
 
 export default function HomeV3() {
   const { scrollYProgress } = useScroll();
@@ -20,13 +19,6 @@ export default function HomeV3() {
     window.addEventListener("mousemove", updateMouse);
     return () => window.removeEventListener("mousemove", updateMouse);
   }, []);
-
-  const works = [
-    { id: "01", title: "BEAUTIFUL NIGHTMARES", type: "Visuals", price: "NFS" },
-    { id: "02", title: "SONIC WARFARE", type: "Audio", price: "LISTEN" },
-    { id: "03", title: "VOID GARDENING", type: "Interactive", price: "ENTER" },
-    { id: "04", title: "GLITCH STUDY_09", type: "Research", price: "READ" },
-  ];
 
   return (
     <motion.div 
@@ -61,7 +53,7 @@ export default function HomeV3() {
         </div>
       </nav>
 
-      {/* 3. HERO MANIFESTO (The "Insane" Wall of Text) */}
+      {/* 3. HERO MANIFESTO */}
       <section className="pt-40 pb-20 px-4 md:px-8 border-b border-white/20 min-h-screen flex flex-col justify-end relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] opacity-30 pointer-events-none z-0">
            <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow" />
@@ -78,92 +70,55 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 4. THE GRID - UPGRADED TO BE "SPOONY" */}
-      <section id="works" className="px-4 md:px-8 py-20 bg-neutral-900 border-b border-white/20">
-        <div className="flex justify-between items-end mb-12">
-            <h2 className="font-goth text-6xl md:text-8xl">ARTIFACTS</h2>
-            <span className="font-tech text-[#00ff00]">[04] ITEMS FOUND</span>
-        </div>
+      {/* 4. THE SPLIT PORTAL (Replaces the confusing grid) */}
+      <section id="works" className="min-h-screen flex flex-col md:flex-row border-b border-white/20">
+        
+        {/* LEFT: VISUALS */}
+        <Link href="/art">
+          <div className="flex-1 border-b md:border-b-0 md:border-r border-white/20 group relative overflow-hidden cursor-pointer h-[50vh] md:h-auto">
+             <div className="absolute inset-0 bg-[#00ff00] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
+             
+             <div className="relative z-10 h-full flex flex-col justify-between p-8 md:p-12">
+               <div className="flex justify-between items-start">
+                 <span className="font-tech text-xs tracking-widest group-hover:text-black">[01]</span>
+                 <span className="font-goth text-2xl group-hover:text-black">↗</span>
+               </div>
+               
+               <div>
+                 <h2 className="font-goth text-6xl md:text-8xl group-hover:text-black transition-colors">VISUALS</h2>
+                 <p className="font-tech text-sm mt-4 text-[#666] group-hover:text-black uppercase tracking-wider max-w-xs">
+                   Digital artifacts, renders, and system failures.
+                 </p>
+               </div>
+             </div>
+          </div>
+        </Link>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/20 border border-white/20">
-          {works.map((work, i) => (
-            <motion.div 
-              key={i} 
-              className="bg-[#0d0d0d] p-4 group relative h-[500px] flex flex-col justify-between border border-transparent hover:z-10"
-              whileHover={{ 
-                scale: 1.02,
-                backgroundColor: "#000",
-                borderColor: "#00ff00",
-                boxShadow: "0 0 30px rgba(0, 255, 0, 0.1)"
-              }}
-              transition={{ duration: 0.2 }}
-            >
-              
-              {/* Image Container - NOW WITH INTERACTIVE TEARING/NOISE */}
-              <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative">
-                {/* Base Image */}
-                <img 
-                  src={bugGlitch} 
-                  className="w-full h-full object-cover filter grayscale contrast-125 brightness-75 group-hover:grayscale-0 group-hover:brightness-100 group-hover:contrast-150 transition-all duration-300" 
-                />
-                
-                {/* The "Spoony" Glitch Overlay - Only appears on hover */}
-                <div 
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none mix-blend-hard-light"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-                    backgroundSize: '150%',
-                  }}
-                />
-                
-                {/* Purple Flash on Hover */}
-                <div className="absolute inset-0 bg-[#ff00ff] mix-blend-overlay opacity-0 group-hover:opacity-40 transition-opacity duration-100" />
-              </div>
+        {/* RIGHT: SONICS */}
+        <Link href="/music">
+          <div className="flex-1 group relative overflow-hidden cursor-pointer h-[50vh] md:h-auto">
+             <div className="absolute inset-0 bg-[#ff00ff] transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
+             
+             <div className="relative z-10 h-full flex flex-col justify-between p-8 md:p-12">
+               <div className="flex justify-between items-start">
+                 <span className="font-tech text-xs tracking-widest group-hover:text-black">[02]</span>
+                 <span className="font-goth text-2xl group-hover:text-black">↗</span>
+               </div>
+               
+               <div>
+                 <h2 className="font-goth text-6xl md:text-8xl group-hover:text-black transition-colors">SONICS</h2>
+                 <p className="font-tech text-sm mt-4 text-[#666] group-hover:text-black uppercase tracking-wider max-w-xs">
+                   Audio experiments, noise, and rhythm.
+                 </p>
+               </div>
+             </div>
+          </div>
+        </Link>
 
-              {/* Info - NOW WITH TYPOGRAPHIC CLASH */}
-              <div className="space-y-2 relative z-10">
-                <div className="flex justify-between items-start">
-                    <h3 className="font-bold text-xl leading-none max-w-[70%] group-hover:text-[#00ff00] group-hover:italic transition-all duration-300">
-                      {work.title}
-                    </h3>
-                    <span className="font-tech text-xs bg-[#222] text-white px-1 border border-transparent group-hover:border-[#00ff00] group-hover:text-[#00ff00] transition-colors">
-                      {work.id}
-                    </span>
-                </div>
-                <p className="font-tech text-xs text-neutral-500 group-hover:text-[#ff00ff] transition-colors">
-                  {work.type}
-                </p>
-                
-                <div className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#00ff00] group-hover:text-black group-hover:border-[#00ff00] transition-colors font-tech text-sm uppercase flex justify-between px-4 items-center group-hover:tracking-widest duration-300 cursor-pointer">
-                  <span>{work.price}</span>
-                  <span className="opacity-0 group-hover:opacity-100">-{'>'}</span>
-                </div>
-              </div>
-
-            </motion.div>
-          ))}
-        </div>
       </section>
 
-      {/* 5. TEXTURE BREAK - THE "GLITCH" STRIP */}
-      <section className="py-32 px-4 relative overflow-hidden bg-black text-white border-y border-[#333]">
-         {/* Marquee Background */}
-         <div className="absolute inset-0 opacity-20 flex flex-col justify-center pointer-events-none">
-            <div className="text-[20vw] font-goth leading-none whitespace-nowrap text-[#333] blur-sm">
-              NIGHTMARES NIGHTMARES NIGHTMARES
-            </div>
-         </div>
-         
-         <div className="max-w-7xl mx-auto text-center relative z-10 mix-blend-difference">
-            <p className="font-goth text-[10vw] leading-[0.8] text-transparent stroke-text-white hover:stroke-text-green transition-all duration-500 cursor-crosshair">
-              BEAUTIFUL<br/>NIGHTMARES
-            </p>
-         </div>
-      </section>
-
-      {/* 6. MANIFESTO V2 (The Artist Statement) */}
+      {/* 5. MANIFESTO V2 */}
       <section id="about" className="py-20 px-4 md:px-8 max-w-5xl mx-auto relative">
-        {/* Floating Element */}
         <div className="absolute -right-20 top-20 text-[200px] font-goth text-[#111] -z-10 select-none opacity-50 rotate-12">★</div>
 
         <div className="font-mono text-xs md:text-sm leading-relaxed text-justify uppercase space-y-8 text-[#ccc]">
@@ -176,7 +131,7 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* FOOTER - INDUSTRIAL */}
+      {/* FOOTER */}
       <footer className="border-t border-white/20 p-8 md:p-12 flex flex-col md:flex-row justify-between items-end gap-8 bg-[#0a0a0a]">
         <div className="flex flex-col gap-2">
            <h2 className="font-goth text-4xl text-[#fff]">WEIRD CORNER</h2>
@@ -201,7 +156,7 @@ export default function HomeV3() {
         </div>
       </footer>
 
-      {/* Cursor - The "Target" */}
+      {/* Cursor */}
       <motion.div 
         className="fixed w-6 h-6 border border-[#00ff00] rounded-full pointer-events-none z-50 mix-blend-difference flex items-center justify-center"
         animate={{ x: mousePosition.x - 12, y: mousePosition.y - 12 }}
