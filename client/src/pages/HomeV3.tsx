@@ -162,11 +162,39 @@ export default function HomeV3() {
     sessionStorage.setItem("hasVisited", "true");
   };
 
-  const works = [
-    { id: "01", title: "BEAUTIFUL NIGHTMARES", type: "Visuals", price: "NFS" },
-    { id: "02", title: "SONIC WARFARE", type: "Audio", price: "LISTEN" },
-    { id: "03", title: "VOID GARDENING", type: "Interactive", price: "ENTER" },
-    { id: "04", title: "GLITCH STUDY_09", type: "Research", price: "READ" },
+  const artifacts = [
+    { 
+      id: "01", 
+      title: "VISUALS", 
+      subtitle: "Archive / Renders", 
+      link: "/art",
+      img: bugGlitch,
+      meta: "VOL.01" 
+    },
+    { 
+      id: "02", 
+      title: "SONICS", 
+      subtitle: "Audio / Noise", 
+      link: "/music",
+      img: chromeLiquid,
+      meta: "VOL.02" 
+    },
+    { 
+      id: "03", 
+      title: "VOID", 
+      subtitle: "Locked Content", 
+      link: "#",
+      img: null,
+      meta: "LOCKED" 
+    },
+    { 
+      id: "04", 
+      title: "RESEARCH", 
+      subtitle: "Data Archive", 
+      link: "#",
+      img: null,
+      meta: "LOCKED" 
+    }
   ];
 
   return (
@@ -224,81 +252,78 @@ export default function HomeV3() {
           </div>
         </section>
 
-        {/* 4. ARTIFACTS GRID (REVERTED TO NEUBRUTALIST GRID) */}
+        {/* 4. ARTIFACTS GRID (REFINED EDITORIAL BRUTALISM) */}
+        {/* 
+            Keeping the V2 Grid STRUCTURE (4 columns), but updating the CARD STYLING 
+            to match the "High-Fashion / Editorial" references:
+            - Removing "Tech Bro" data ([01], TYPE: VISUALS)
+            - Making images bleed to edges
+            - Using massive, impactful typography overlays
+            - Minimalist interactions
+        */}
         <section id="works" className="px-4 md:px-8 py-20 bg-neutral-900 border-b border-white/20">
           <div className="flex justify-between items-end mb-12">
               <h2 className="font-goth text-6xl md:text-8xl">ARTIFACTS</h2>
-              <span className="font-tech text-[#00ff00]">[04] ITEMS FOUND</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/20 border border-white/20">
             
-            {/* 1. VISUALS */}
+            {/* 1. VISUALS - Editorial Card */}
             <Link href="/art">
-              <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-[#00ff00] cursor-pointer">
-                <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
-                  <img src={bugGlitch} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-[#00ff00]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="bg-[#0d0d0d] group hover:bg-[#1a1a1a] transition-colors relative h-[600px] flex flex-col justify-end border border-transparent hover:border-[#00ff00] cursor-pointer overflow-hidden">
+                {/* Full Bleed Image Background */}
+                <div className="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700">
+                  <img src={bugGlitch} className="w-full h-full object-cover mix-blend-luminosity opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 group-hover:opacity-60 transition-opacity" />
                 </div>
-                <div className="space-y-2 relative z-10">
-                  <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl leading-none max-w-[70%]">VISUALS</h3>
-                      <span className="font-tech text-xs bg-white text-black px-1">01</span>
-                  </div>
-                  <p className="font-tech text-xs text-neutral-400">Gallery / Archive</p>
-                  <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#00ff00] group-hover:text-black group-hover:border-[#00ff00] transition-colors font-tech text-sm uppercase">
-                    ENTER &rarr;
-                  </button>
+                
+                {/* Content Overlay */}
+                <div className="relative z-10 p-6">
+                  <h3 className="font-goth text-6xl leading-[0.8] text-[#f2f2f2] group-hover:text-[#00ff00] transition-colors mb-2 mix-blend-difference">
+                    VISUALS
+                  </h3>
+                  <p className="font-mono text-xs text-neutral-400 group-hover:text-white transition-colors opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 delay-75">
+                    View Gallery &rarr;
+                  </p>
                 </div>
               </div>
             </Link>
 
-            {/* 2. SONICS */}
+            {/* 2. SONICS - Editorial Card */}
             <Link href="/music">
-              <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-[#ff00ff] cursor-pointer">
-                <div className="w-full aspect-square bg-neutral-800 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
-                  <img src={chromeLiquid} className="w-full h-full object-cover mix-blend-luminosity group-hover:mix-blend-normal group-hover:scale-110 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-[#ff00ff]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="bg-[#0d0d0d] group hover:bg-[#1a1a1a] transition-colors relative h-[600px] flex flex-col justify-end border border-transparent hover:border-[#ff00ff] cursor-pointer overflow-hidden">
+                {/* Full Bleed Image Background */}
+                <div className="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700">
+                  <img src={chromeLiquid} className="w-full h-full object-cover mix-blend-luminosity opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 group-hover:opacity-60 transition-opacity" />
                 </div>
-                <div className="space-y-2 relative z-10">
-                  <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl leading-none max-w-[70%]">SONICS</h3>
-                      <span className="font-tech text-xs bg-white text-black px-1">02</span>
-                  </div>
-                  <p className="font-tech text-xs text-neutral-400">Audio / Noise</p>
-                  <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#ff00ff] group-hover:text-black group-hover:border-[#ff00ff] transition-colors font-tech text-sm uppercase">
-                    LISTEN &rarr;
-                  </button>
+                
+                {/* Content Overlay */}
+                <div className="relative z-10 p-6">
+                  <h3 className="font-goth text-6xl leading-[0.8] text-[#f2f2f2] group-hover:text-[#ff00ff] transition-colors mb-2 mix-blend-difference">
+                    SONICS
+                  </h3>
+                  <p className="font-mono text-xs text-neutral-400 group-hover:text-white transition-colors opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 delay-75">
+                    Listen Now &rarr;
+                  </p>
                 </div>
               </div>
             </Link>
 
-            {/* 3. VOID */}
-            <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-white opacity-50 cursor-not-allowed">
-              <div className="w-full aspect-square bg-neutral-900 mb-4 flex items-center justify-center">
-                 <span className="font-tech text-xs text-[#333]">LOCKED</span>
-              </div>
-              <div className="space-y-2 relative z-10">
-                  <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl leading-none max-w-[70%] text-[#666]">VOID</h3>
-                      <span className="font-tech text-xs bg-[#333] text-[#666] px-1">03</span>
-                  </div>
-                  <p className="font-tech text-xs text-neutral-600">Coming Soon</p>
-              </div>
+            {/* 3. VOID - Minimalist Placeholder */}
+            <div className="bg-[#0d0d0d] group relative h-[600px] flex flex-col justify-end border border-transparent hover:border-white opacity-50 cursor-not-allowed p-6">
+                <div className="absolute inset-0 bg-[#111]"></div>
+                <div className="relative z-10">
+                    <h3 className="font-goth text-6xl leading-[0.8] text-neutral-700">VOID</h3>
+                </div>
             </div>
 
-            {/* 4. RESEARCH */}
-            <div className="bg-[#0d0d0d] p-4 group hover:bg-[#1a1a1a] transition-colors relative h-[500px] flex flex-col justify-between border border-transparent hover:border-white opacity-50 cursor-not-allowed">
-              <div className="w-full aspect-square bg-neutral-900 mb-4 flex items-center justify-center">
-                 <span className="font-tech text-xs text-[#333]">LOCKED</span>
-              </div>
-              <div className="space-y-2 relative z-10">
-                  <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl leading-none max-w-[70%] text-[#666]">RESEARCH</h3>
-                      <span className="font-tech text-xs bg-[#333] text-[#666] px-1">04</span>
-                  </div>
-                  <p className="font-tech text-xs text-neutral-600">Coming Soon</p>
-              </div>
+            {/* 4. RESEARCH - Minimalist Placeholder */}
+            <div className="bg-[#0d0d0d] group relative h-[600px] flex flex-col justify-end border border-transparent hover:border-white opacity-50 cursor-not-allowed p-6">
+                <div className="absolute inset-0 bg-[#111]"></div>
+                <div className="relative z-10">
+                    <h3 className="font-goth text-6xl leading-[0.8] text-neutral-700">RESEARCH</h3>
+                </div>
             </div>
 
           </div>
