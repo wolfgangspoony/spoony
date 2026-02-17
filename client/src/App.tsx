@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Splash from "@/pages/Splash";
 import HomeV2 from "@/pages/HomeV2";
 import HomeV3 from "@/pages/HomeV3";
 import HomeV4 from "@/pages/HomeV4";
@@ -15,7 +16,8 @@ import HomeV7 from "@/pages/HomeV7";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={HomeV3} />
+      <Route path="/" component={Splash} />
+      <Route path="/enter" component={HomeV3} />
       <Route path="/v1" component={Home} />
       <Route path="/v2" component={HomeV2} />
       <Route path="/v3" component={HomeV3} />
