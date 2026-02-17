@@ -79,15 +79,15 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 5. TEXTURE BREAK (The Green Bar - Kept as requested) */}
-      <section className="py-20 px-4 relative overflow-hidden bg-[#00ff00] text-black border-y border-black">
+      {/* 5. TEXTURE BREAK (The Green Bar - MOVED TO BOTTOM AS REQUESTED) */}
+      <section className="py-20 px-4 relative overflow-hidden bg-[#00ff00] text-black border-y border-black mt-0">
          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <p className="font-goth text-[12vw] leading-[0.8] mix-blend-multiply tracking-tighter">
+            <p className="font-goth text-[12vw] leading-[0.8] mix-blend-multiply tracking-tighter selection:bg-black selection:text-[#00ff00]">
               BEAUTIFUL<br/>NIGHTMARES
             </p>
             <div className="mt-8 flex justify-between border-t-2 border-black pt-4 font-mono text-xs md:text-sm font-bold">
                 <span>EST. 2026</span>
-                <span>SCROLL TO ENTER</span>
+                <span>END OF PAGE</span>
                 <span>VOL. 01</span>
             </div>
          </div>
