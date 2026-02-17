@@ -102,7 +102,7 @@ export default function HomeV3() {
                 </div>
                 <p className="font-tech text-xs text-neutral-400">Gallery / Archive</p>
                 <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#00ff00] group-hover:text-black group-hover:border-[#00ff00] transition-colors font-tech text-sm uppercase">
-                  ENTER ->
+                  ENTER &rarr;
                 </button>
               </div>
             </div>
@@ -122,7 +122,7 @@ export default function HomeV3() {
                 </div>
                 <p className="font-tech text-xs text-neutral-400">Audio / Noise</p>
                 <button className="w-full py-3 mt-4 border border-white/20 group-hover:bg-[#ff00ff] group-hover:text-black group-hover:border-[#ff00ff] transition-colors font-tech text-sm uppercase">
-                  LISTEN ->
+                  LISTEN &rarr;
                 </button>
               </div>
             </div>
