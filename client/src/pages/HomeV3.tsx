@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Link } from "wouter";
 
 // Reuse assets
 import chromeLiquid from "@/assets/images/ethereal-chrome.png";
+import bugGlitch from "@/assets/images/bug-glitch.png";
 
 export default function HomeV3() {
   const { scrollYProgress } = useScroll();
@@ -11,6 +12,7 @@ export default function HomeV3() {
   
   // Parallax for the background
   const y1 = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 1.2]);
 
   useEffect(() => {
     const updateMouse = (e: MouseEvent) => {
@@ -29,117 +31,156 @@ export default function HomeV3() {
     >
       
       {/* 1. HEADER - Minimal, Floating */}
-      <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-start p-6 mix-blend-difference pointer-events-none">
+      <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center p-6 mix-blend-difference pointer-events-none">
         <div className="pointer-events-auto group">
           <Link href="/">
-             <a className="font-goth text-4xl md:text-6xl hover:text-[#00ff00] transition-colors leading-none block mix-blend-difference">
+             <a className="font-goth text-4xl hover:text-[#00ff00] transition-colors leading-none block mix-blend-difference">
                SPOONY
              </a>
           </Link>
         </div>
         
-        {/* Navigation as a "List of Ingredients" rather than buttons */}
-        <div className="flex flex-col text-right font-goth text-xl md:text-2xl gap-1 pointer-events-auto mix-blend-difference">
-          <Link href="/art"><a className="hover:italic hover:text-[#00ff00] transition-all">VISUALS</a></Link>
-          <Link href="/music"><a className="hover:italic hover:text-[#ff00ff] transition-all">SONICS</a></Link>
-          <a href="#about" className="hover:italic hover:text-white transition-all">MANIFESTO</a>
+        {/* Navigation - Clearer now */}
+        <div className="flex gap-8 font-goth text-xl pointer-events-auto mix-blend-difference">
+          <Link href="/art"><a className="hover:text-[#00ff00] transition-all">VISUALS</a></Link>
+          <Link href="/music"><a className="hover:text-[#ff00ff] transition-all">SONICS</a></Link>
+          <a href="#about" className="hover:text-white transition-all">ABOUT</a>
         </div>
       </nav>
 
-      {/* 2. HERO - Editorial / Poster Style (No more "Tech") */}
-      <section className="min-h-screen flex flex-col justify-center items-center relative overflow-hidden pt-20">
+      {/* 2. HERO - The "V2" Energy restored but massive */}
+      <section className="h-screen flex flex-col justify-center items-center relative overflow-hidden">
         
-        {/* Background Atmosphere - REMOVED BLUR/GLASSINESS for purer look */}
+        {/* Background Atmosphere - Dark & Gritty */}
         <motion.div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] opacity-10 pointer-events-none mix-blend-screen"
-          style={{ y: y1 }}
+          className="absolute inset-0 opacity-20 pointer-events-none mix-blend-screen"
+          style={{ y: y1, scale }}
         >
-           <img src={chromeLiquid} className="w-full h-full object-cover filter contrast-150 grayscale" />
+           <img src={chromeLiquid} className="w-full h-full object-cover filter contrast-150 grayscale brightness-50" />
         </motion.div>
 
-        {/* The "Statement" - Big, Bold, Centered like a headline */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-           <h1 className="text-5xl md:text-8xl lg:text-9xl font-goth leading-[0.85] tracking-tight mix-blend-difference hover:scale-[1.01] transition-transform duration-500 cursor-default">
-             WELCOME TO THE<br/>
-             <span className="text-transparent stroke-text-white hover:stroke-text-green transition-colors duration-300">WEIRD CORNER</span><br/>
-             OF THE INTERNET
+        {/* The Headline - MASSIVE & CLEAR */}
+        <div className="relative z-10 max-w-[90vw] text-center mix-blend-difference">
+           <h1 className="text-[12vw] font-goth leading-[0.8] tracking-tight hover:scale-[1.01] transition-transform duration-500 cursor-default">
+             WEIRD<br/>CORNER
            </h1>
            
-           <p className="mt-12 max-w-2xl mx-auto font-mono text-xs md:text-sm leading-relaxed text-[#888] uppercase tracking-widest text-center">
-             A Digital Shrine for the things I make.<br/>
-             No Algorithms. No Feeds. Just Art.
-           </p>
+           <div className="mt-8 flex justify-between items-end border-t-2 border-white pt-4 max-w-4xl mx-auto">
+             <span className="font-mono text-xs md:text-sm tracking-widest text-[#00ff00] uppercase">
+               [ EST. 2026 ]
+             </span>
+             <p className="font-mono text-xs md:text-sm max-w-md text-right leading-tight text-[#ccc]">
+               A DIGITAL SHRINE FOR RAW NOISE, VISUAL GLITCHES, AND UNFILTERED CREATION.
+             </p>
+           </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+          <span className="font-goth text-2xl">↓</span>
         </div>
       </section>
 
-      {/* 3. THE PORTALS - Giant, Immersive, Magazine Layout */}
-      <section id="works" className="relative z-10">
+      {/* 3. THE SPLIT LANDING - CLEAR LANES */}
+      <section className="min-h-screen relative">
         
-        {/* VISUALS PORTAL */}
+        {/* VISUALS LANE - LEFT */}
         <Link href="/art">
-          <div className="relative w-full h-[60vh] md:h-[80vh] border-y border-white/10 group overflow-hidden cursor-none bg-[#0d0d0d]">
-             {/* Hover Background - SOLID COLOR, NO BLUR */}
-             <div className="absolute inset-0 bg-[#00ff00] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
-             
-             <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                <h2 className="font-goth text-[15vw] leading-none text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
-                  VISUALS
-                </h2>
+          <div className="group relative w-full md:w-1/2 h-[50vh] md:h-screen float-left bg-[#111] border-r border-b border-[#333] overflow-hidden cursor-pointer">
+             {/* Background Image - Revealing on Hover */}
+             <div className="absolute inset-0 opacity-20 group-hover:opacity-60 transition-opacity duration-500">
+               <img src={bugGlitch} className="w-full h-full object-cover filter grayscale contrast-125" />
              </div>
              
-             {/* Floating Caption */}
-             <div className="absolute bottom-8 right-8 font-mono text-xs text-white mix-blend-difference z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-               ( ENTER GALLERY )
+             {/* Hover Flood */}
+             <div className="absolute inset-0 bg-[#00ff00] mix-blend-multiply opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+
+             {/* Content */}
+             <div className="absolute inset-0 flex flex-col justify-between p-8 md:p-12 z-10">
+               <div className="font-mono text-xs tracking-widest text-[#00ff00] group-hover:text-black">
+                 [01] // GALLERY
+               </div>
+               
+               <div>
+                 <h2 className="font-goth text-6xl md:text-8xl group-hover:text-black transition-colors leading-none mb-4">
+                   VISUALS
+                 </h2>
+                 <p className="font-mono text-xs max-w-xs text-[#888] group-hover:text-black uppercase">
+                   Digital artifacts, renders, and system failures.
+                   <br/><span className="underline mt-2 inline-block">VIEW ARCHIVE -></span>
+                 </p>
+               </div>
              </div>
           </div>
         </Link>
 
-        {/* SONICS PORTAL */}
+        {/* SONICS LANE - RIGHT */}
         <Link href="/music">
-          <div className="relative w-full h-[60vh] md:h-[80vh] border-b border-white/10 group overflow-hidden cursor-none bg-[#0d0d0d]">
-             {/* Hover Background - SOLID COLOR */}
-             <div className="absolute inset-0 bg-[#ff00ff] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out z-0" />
-             
-             <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                <h2 className="font-goth text-[15vw] leading-none text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
-                  SONICS
-                </h2>
+          <div className="group relative w-full md:w-1/2 h-[50vh] md:h-screen float-right bg-[#0a0a0a] border-b border-[#333] overflow-hidden cursor-pointer">
+             {/* Background Image */}
+             <div className="absolute inset-0 opacity-20 group-hover:opacity-60 transition-opacity duration-500">
+               <img src={chromeLiquid} className="w-full h-full object-cover filter grayscale contrast-150" />
              </div>
              
-             {/* Floating Caption */}
-             <div className="absolute bottom-8 left-8 font-mono text-xs text-white mix-blend-difference z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-               ( ENTER ARCHIVE )
+             {/* Hover Flood */}
+             <div className="absolute inset-0 bg-[#ff00ff] mix-blend-multiply opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+
+             {/* Content */}
+             <div className="absolute inset-0 flex flex-col justify-between p-8 md:p-12 z-10">
+               <div className="font-mono text-xs tracking-widest text-[#ff00ff] group-hover:text-black">
+                 [02] // AUDIO
+               </div>
+               
+               <div className="text-right self-end">
+                 <h2 className="font-goth text-6xl md:text-8xl group-hover:text-black transition-colors leading-none mb-4">
+                   SONICS
+                 </h2>
+                 <p className="font-mono text-xs max-w-xs ml-auto text-[#888] group-hover:text-black uppercase">
+                   Audio experiments, noise, and rhythm.
+                   <br/><span className="underline mt-2 inline-block"><- LISTEN NOW</span>
+                 </p>
+               </div>
              </div>
           </div>
         </Link>
 
       </section>
 
-      {/* 4. MANIFESTO - Treated as a Quote block */}
-      <section id="about" className="py-40 px-4 md:px-12 bg-[#0d0d0d] text-[#ccc]">
-        <div className="max-w-4xl mx-auto text-center space-y-12">
-          <p className="font-goth text-3xl md:text-5xl leading-tight text-white">
-            "I want it to feel like a world you enter. Your scrolling should feel like you are affecting the space."
-          </p>
-          <div className="w-12 h-1 bg-[#00ff00] mx-auto" />
-          <p className="font-mono text-xs md:text-sm tracking-widest max-w-xl mx-auto leading-loose text-[#666]">
-            I FIND BEAUTY IN THE CLEAN AND THE NASTY. THE SOFT GRADIENTS AND THE CIGARETTE BURNS. THE HIGH FASHION AND THE DEATH METAL.
-          </p>
+      {/* 4. THE QUOTE - V2 STYLE (The "Special Slice") */}
+      <section id="about" className="clear-both py-32 px-4 md:px-12 bg-[#0d0d0d] text-[#f2f2f2] border-t border-[#333]">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          
+          {/* Large text block - The "V2" Layout */}
+          <div>
+            <h3 className="font-goth text-5xl md:text-7xl leading-[0.85] mb-8">
+              MY SPECIAL<br/>
+              <span className="text-[#00ff00]">SLICE</span> OF THE<br/>
+              INTERNET
+            </h3>
+          </div>
+
+          {/* Detailed Text */}
+          <div className="font-mono text-xs md:text-sm leading-relaxed text-justify uppercase space-y-6 text-[#888]">
+            <p className="hover:text-white transition-colors duration-300 border-l-2 border-[#333] pl-4 hover:border-[#00ff00]">
+              I AM NOT CONCERNED WITH TOYS IN THE INTERACTIVE PLAYGROUND SENSE BUT I DO WANT IT TO FEEL LIKE A WORLD YOU ENTER. YOUR MOUSE OR FINGER SCROLLING SHOULD FEEL LIKE YOU ARE EFFECTING THE SPACE A BIT.
+            </p>
+            <p className="hover:text-[#00ff00] transition-colors duration-300 border-l-2 border-[#333] pl-4 hover:border-[#ff00ff]">
+              I LIKE TO FIND BEAUTY IN BOTH THE CLEAN, PRETTY, SOFT, GRADIENTS, BUT ALSO THE NASTY, DARK, TWISTED, HIGHLY SATURATED, GROSS, CIGARETTES AND BUGS AND DEATH METAL WORLD.
+            </p>
+          </div>
+
         </div>
       </section>
 
-      {/* FOOTER - Minimalist, Magazine Style */}
-      <footer className="py-12 px-6 flex flex-col items-center justify-center gap-8 border-t border-white/10">
-         <h2 className="font-goth text-[10vw] leading-none text-[#1a1a1a] select-none hover:text-[#00ff00] transition-colors duration-500">
+      {/* FOOTER - Minimalist */}
+      <footer className="py-12 px-6 flex flex-col items-center justify-center gap-8 border-t border-[#333] bg-black">
+         <h2 className="font-goth text-[10vw] leading-none text-[#1a1a1a] select-none hover:text-[#f2f2f2] transition-colors duration-500">
            SPOONY
          </h2>
          <div className="flex gap-8 font-mono text-xs text-[#666] uppercase tracking-widest">
-           <a href="#" className="hover:text-white hover:underline">Instagram</a>
-           <a href="#" className="hover:text-white hover:underline">Twitter</a>
-           <a href="#" className="hover:text-white hover:underline">Soundcloud</a>
-         </div>
-         <div className="font-mono text-[10px] text-[#333]">
-           EST. 2026 // WEIRD CORNER
+           <a href="#" className="hover:text-[#00ff00] hover:underline">Instagram</a>
+           <a href="#" className="hover:text-[#00ff00] hover:underline">Twitter</a>
+           <a href="#" className="hover:text-[#00ff00] hover:underline">Soundcloud</a>
          </div>
       </footer>
 
