@@ -30,7 +30,7 @@ export default function HomeV3() {
       transition={{ duration: 1 }}
     >
       
-      {/* 1. SCROLLING MARQUEE HEADER (Restored from V2) */}
+      {/* 1. SCROLLING MARQUEE HEADER */}
       <div className="fixed top-0 left-0 w-full bg-[#00ff00] text-black z-50 overflow-hidden border-b-2 border-black py-1">
         <motion.div style={{ x: marqueeX }} className="whitespace-nowrap flex gap-8 font-bold tracking-widest text-sm md:text-base">
           {Array(20).fill("WEIRD CORNER // WELCOME TO THE VOID // EST. 2026 // ").map((text, i) => (
@@ -39,23 +39,23 @@ export default function HomeV3() {
         </motion.div>
       </div>
 
-      {/* 2. NAVIGATION (Sticky but minimal) */}
+      {/* 2. NAVIGATION - FIXED THE NESTED ANCHOR TAGS ERROR */}
       <nav className="fixed top-8 left-0 w-full z-40 flex justify-between items-start p-4 mix-blend-difference pointer-events-none">
         <div className="pointer-events-auto">
           <Link href="/">
-             <a className="font-goth text-5xl md:text-7xl hover:text-[#00ff00] transition-colors leading-none block">
+             <a className="font-goth text-5xl md:text-7xl hover:text-[#00ff00] transition-colors leading-none block cursor-pointer">
                WEIRD<br/>CORNER
              </a>
           </Link>
         </div>
         <div className="flex flex-col text-right font-tech text-xs gap-1 pointer-events-auto">
-          <Link href="/art"><a className="hover:bg-white hover:text-black px-1">VISUALS</a></Link>
-          <Link href="/music"><a className="hover:bg-white hover:text-black px-1">SONICS</a></Link>
-          <a href="#about" className="hover:bg-white hover:text-black px-1">ABOUT</a>
+          <Link href="/art"><a className="hover:bg-white hover:text-black px-1 cursor-pointer">VISUALS</a></Link>
+          <Link href="/music"><a className="hover:bg-white hover:text-black px-1 cursor-pointer">SONICS</a></Link>
+          <a href="#about" className="hover:bg-white hover:text-black px-1 cursor-pointer">ABOUT</a>
         </div>
       </nav>
 
-      {/* 3. HERO MANIFESTO (The "Insane" Wall of Text from V2) */}
+      {/* 3. HERO MANIFESTO */}
       <section className="pt-40 pb-20 px-4 md:px-8 border-b border-white/20 min-h-screen flex flex-col justify-end relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[600px] md:h-[600px] opacity-30 pointer-events-none z-0">
            <img src={chromeLiquid} className="w-full h-full object-contain animate-spin-slow" />
@@ -72,86 +72,88 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* 4. THE MAGAZINE SPLIT (The "Cooked" Section) */}
-      {/* Replaces the grid with a massive, immersive split screen choice */}
-      <section id="works" className="relative w-full border-b border-white/20">
-        <div className="flex flex-col md:flex-row h-auto md:h-screen sticky top-0">
+      {/* 4. THE MAGAZINE SPLIT - FIXED LAYOUT & HEIGHTS */}
+      {/* Removed 'sticky' and simplified layout to ensure it renders correctly */}
+      <section id="works" className="w-full border-b border-white/20">
+        <div className="flex flex-col md:flex-row h-[100vh]">
           
-          {/* LEFT: VISUALS (Green Energy) */}
-          <Link href="/art">
-            <div className="group relative w-full md:w-1/2 h-[60vh] md:h-full border-b md:border-b-0 md:border-r border-white/20 cursor-pointer overflow-hidden bg-[#0d0d0d]">
-              
-              {/* Background Reveal */}
-              <div className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-opacity duration-500">
-                <img src={bugGlitch} className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
-              </div>
-              
-              {/* Color Flood */}
-              <div className="absolute inset-0 bg-[#00ff00] mix-blend-multiply opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
-
-              {/* Content Layout */}
-              <div className="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
-                <div className="flex justify-between items-start">
-                  <span className="font-tech text-xs tracking-widest bg-black text-white px-2 py-1 group-hover:bg-[#00ff00] group-hover:text-black transition-colors">
-                    [01]
-                  </span>
-                  <span className="font-goth text-4xl group-hover:rotate-45 transition-transform duration-300">
-                    &rarr;
-                  </span>
+          {/* LEFT: VISUALS */}
+          <div className="relative w-full md:w-1/2 h-full border-b md:border-b-0 md:border-r border-white/20 group bg-[#0d0d0d] overflow-hidden">
+            <Link href="/art">
+              <a className="block w-full h-full relative">
+                {/* Background Reveal */}
+                <div className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                  <img src={bugGlitch} className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
                 </div>
+                
+                {/* Color Flood */}
+                <div className="absolute inset-0 bg-[#00ff00] mix-blend-multiply opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
 
-                <div>
-                  <h2 className="font-goth text-[15vw] md:text-[8vw] leading-[0.8] text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
-                    VISUALS
-                  </h2>
-                  <div className="mt-4 border-t border-white/50 pt-4 flex justify-between items-end opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
-                    <p className="font-mono text-xs max-w-xs text-black font-bold uppercase">
-                      Archive of renders, glitches, and digital artifacts.
-                    </p>
-                    <span className="font-tech text-xs bg-black text-[#00ff00] px-2 py-1">ENTER GALLERY</span>
+                {/* Content */}
+                <div className="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
+                  <div className="flex justify-between items-start">
+                    <span className="font-tech text-xs tracking-widest bg-black text-white px-2 py-1 group-hover:bg-[#00ff00] group-hover:text-black transition-colors">
+                      [01]
+                    </span>
+                    <span className="font-goth text-4xl group-hover:rotate-45 transition-transform duration-300 mix-blend-difference text-white">
+                      &rarr;
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 className="font-goth text-[15vw] md:text-[8vw] leading-[0.8] text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
+                      VISUALS
+                    </h2>
+                    <div className="mt-4 border-t border-white/50 pt-4 flex justify-between items-end opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                      <p className="font-mono text-xs max-w-xs text-black font-bold uppercase drop-shadow-md">
+                        Archive of renders, glitches, and digital artifacts.
+                      </p>
+                      <span className="font-tech text-xs bg-black text-[#00ff00] px-2 py-1">ENTER GALLERY</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </Link>
+              </a>
+            </Link>
+          </div>
 
-          {/* RIGHT: SONICS (Pink Energy) */}
-          <Link href="/music">
-            <div className="group relative w-full md:w-1/2 h-[60vh] md:h-full cursor-pointer overflow-hidden bg-[#0d0d0d]">
-              
-              {/* Background Reveal */}
-              <div className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-opacity duration-500">
-                <img src={chromeLiquid} className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
-              </div>
-              
-              {/* Color Flood */}
-              <div className="absolute inset-0 bg-[#ff00ff] mix-blend-multiply opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
-
-              {/* Content Layout */}
-              <div className="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
-                <div className="flex justify-between items-start">
-                  <span className="font-tech text-xs tracking-widest bg-black text-white px-2 py-1 group-hover:bg-[#ff00ff] group-hover:text-black transition-colors">
-                    [02]
-                  </span>
-                  <span className="font-goth text-4xl group-hover:rotate-45 transition-transform duration-300">
-                    &rarr;
-                  </span>
+          {/* RIGHT: SONICS */}
+          <div className="relative w-full md:w-1/2 h-full group bg-[#0d0d0d] overflow-hidden">
+            <Link href="/music">
+              <a className="block w-full h-full relative">
+                {/* Background Reveal */}
+                <div className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                  <img src={chromeLiquid} className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700" />
                 </div>
+                
+                {/* Color Flood */}
+                <div className="absolute inset-0 bg-[#ff00ff] mix-blend-multiply opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
 
-                <div className="text-right">
-                  <h2 className="font-goth text-[15vw] md:text-[8vw] leading-[0.8] text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
-                    SONICS
-                  </h2>
-                  <div className="mt-4 border-t border-white/50 pt-4 flex flex-col items-end opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
-                    <p className="font-mono text-xs max-w-xs text-black font-bold uppercase mb-2">
-                      Audio experiments, noise, and rhythm.
-                    </p>
-                    <span className="font-tech text-xs bg-black text-[#ff00ff] px-2 py-1">ENTER ARCHIVE</span>
+                {/* Content */}
+                <div className="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
+                  <div className="flex justify-between items-start">
+                    <span className="font-tech text-xs tracking-widest bg-black text-white px-2 py-1 group-hover:bg-[#ff00ff] group-hover:text-black transition-colors">
+                      [02]
+                    </span>
+                    <span className="font-goth text-4xl group-hover:rotate-45 transition-transform duration-300 mix-blend-difference text-white">
+                      &rarr;
+                    </span>
+                  </div>
+
+                  <div className="text-right">
+                    <h2 className="font-goth text-[15vw] md:text-[8vw] leading-[0.8] text-white mix-blend-difference group-hover:mix-blend-normal group-hover:text-black transition-all duration-300">
+                      SONICS
+                    </h2>
+                    <div className="mt-4 border-t border-white/50 pt-4 flex flex-col items-end opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                      <p className="font-mono text-xs max-w-xs text-black font-bold uppercase mb-2 drop-shadow-md">
+                        Audio experiments, noise, and rhythm.
+                      </p>
+                      <span className="font-tech text-xs bg-black text-[#ff00ff] px-2 py-1">ENTER ARCHIVE</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </Link>
+              </a>
+            </Link>
+          </div>
 
         </div>
       </section>
